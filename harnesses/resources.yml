@@ -1,0 +1,110 @@
+- name: Aider
+  url: https://github.com/Aider-AI/aider
+  description: Terminal pair-programming tool that edits files in your git repo with an LLM.
+  use_case: You want a simple, git-aware coding assistant that works with many models.
+  level: beginner
+- name: Claude Code
+  url: https://github.com/anthropics/claude-code
+  description: Anthropic's coding agent for the terminal, with subagents, hooks, skills and MCP support.
+  use_case: You want a full-featured terminal coding agent on Claude models.
+  level: beginner
+- name: claude-squad
+  url: https://github.com/smtg-ai/claude-squad
+  description: Terminal app that manages several coding agents, each in its own workspace.
+  use_case: You want to run Claude Code, Codex or OpenCode side by side on separate tasks.
+  level: intermediate
+- name: Cline
+  url: https://github.com/cline/cline
+  description: Autonomous coding agent available as an SDK, IDE extension or CLI.
+  use_case: You want an agent inside your editor that asks before it edits or runs commands.
+  level: beginner
+- name: Codex
+  url: https://github.com/openai/codex
+  description: OpenAI's coding agent that runs in your terminal.
+  use_case: You want a terminal coding agent built around OpenAI models.
+  level: beginner
+- name: Continue
+  url: https://github.com/continuedev/continue
+  description: Open source coding agent with editor and command line use.
+  use_case: You want a configurable assistant that you can point at your own models.
+  level: beginner
+- name: Crush
+  url: https://github.com/charmbracelet/crush
+  description: Terminal coding agent from Charm with a polished interface and multi-model support.
+  use_case: You want a terminal agent with a refined interface that can switch models.
+  level: beginner
+- name: DeerFlow
+  url: https://github.com/bytedance/deer-flow
+  description: Open source harness that runs sub-agents, memory and sandboxes for long research and coding tasks.
+  use_case: You want a ready harness for long-running tasks that need sub-agents and a sandbox.
+  level: advanced
+- name: FreeHand
+  url: https://github.com/microsoft/FreeHand
+  description: Minimal harness that gives a strong model one bash tool and control of its own context.
+  use_case: You want to study a harness without preset workflows, and see how it compares to others.
+  level: advanced
+- name: Gemini CLI
+  url: https://github.com/google-gemini/gemini-cli
+  description: Google's open source agent that brings Gemini into your terminal.
+  use_case: You want a terminal agent for Gemini models.
+  level: beginner
+- name: Goose
+  url: https://github.com/aaif-goose/goose
+  description: Extensible open source agent that can install, run, edit and test code.
+  use_case: You want a local agent you can extend with MCP tools.
+  level: intermediate
+- name: jcode
+  url: https://github.com/1jehuang/jcode
+  description: Coding agent harness written in Rust that runs many agents in parallel from one background process.
+  use_case: You want a fast harness for heavy multi-agent work.
+  level: advanced
+- name: Kilo Code
+  url: https://github.com/Kilo-Org/kilocode
+  description: Agentic engineering platform with an editor extension and a command line agent.
+  use_case: You want a coding agent in your editor with a wide choice of models.
+  level: beginner
+- name: Mistral Vibe
+  url: https://github.com/mistralai/mistral-vibe
+  description: Minimal command line coding agent from Mistral.
+  use_case: You want a small, readable coding agent to use or to learn from.
+  level: beginner
+- name: Omnigent
+  url: https://github.com/omnigent-ai/omnigent
+  description: Alpha meta-harness that orchestrates Claude Code, Codex, Cursor, Pi and custom agents.
+  use_case: You want one control layer over several coding agents, with policies and sandboxing.
+  level: advanced
+- name: Open Interpreter
+  url: https://github.com/openinterpreter/openinterpreter
+  description: Coding agent tuned for low-cost open models.
+  use_case: You want a coding agent that works well with open-weight models.
+  level: intermediate
+- name: OpenCode
+  url: https://github.com/anomalyco/opencode
+  description: Open source coding agent for the terminal that works with many model providers.
+  use_case: You want a provider-neutral terminal coding agent.
+  level: beginner
+- name: OpenHands
+  url: https://github.com/OpenHands/OpenHands
+  description: Open source platform for AI-driven software development agents.
+  use_case: You want agents that work on whole tasks in a sandboxed environment.
+  level: intermediate
+- name: OpenRig
+  url: https://github.com/mvschwarz/openrig
+  description: Define a persistent team of Claude Code, Codex and Pi agents in YAML and run it as one system.
+  use_case: You want agent teams with roles and shared context that last across days.
+  level: advanced
+- name: Pi
+  url: https://github.com/earendil-works/pi
+  description: Agent toolkit with a unified LLM API, agent loop, terminal UI and coding agent CLI.
+  use_case: You want a small base to build or customise your own coding agent.
+  level: intermediate
+- name: Qwen Code
+  url: https://github.com/QwenLM/qwen-code
+  description: Open source coding agent for terminal, IDE and browser with MCP, subagents and skills.
+  use_case: You want an open agent that works well with Qwen and other models.
+  level: beginner
+- name: Strands Agents harness-sdk
+  url: https://github.com/strands-agents/harness-sdk
+  description: Python and TypeScript SDK for building an agent harness and running it in production.
+  use_case: You want to build your own harness with a supported SDK rather than start from scratch.
+  level: advanced

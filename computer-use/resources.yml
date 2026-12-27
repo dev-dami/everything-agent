@@ -1,0 +1,55 @@
+- name: Agent S
+  url: https://github.com/simular-ai/Agent-S
+  description: Open-source computer-use agent framework that operates a desktop through its graphical interface.
+  use_case: You want to study or run a research-grade agent that controls a full desktop.
+  level: advanced
+- name: Anthropic computer use demo
+  url: https://github.com/anthropics/claude-quickstarts
+  description: Quickstarts repository that includes a computer-use demo, a browser toolset and usage notes.
+  use_case: You want a reference implementation of a Claude computer-use loop.
+  level: intermediate
+- name: Browser Use
+  url: https://github.com/browser-use/browser-use
+  description: Python library and infrastructure that lets agents drive a web browser.
+  use_case: You want an LLM agent to complete tasks on websites with little glue code.
+  level: beginner
+- name: Chrome DevTools MCP
+  url: https://github.com/ChromeDevTools/chrome-devtools-mcp
+  description: MCP server that gives coding agents access to Chrome DevTools for debugging and automation.
+  use_case: You want your coding agent to inspect, debug and profile a live page.
+  level: beginner
+- name: Cua
+  url: https://github.com/trycua/cua
+  description: Open-source drivers, cross-OS sandboxes and benchmark tooling for computer-use agents.
+  use_case: You want to run and test desktop agents in isolated macOS or other VMs.
+  level: advanced
+- name: OmniParser
+  url: https://github.com/microsoft/OmniParser
+  description: Screen parsing tool that turns a screenshot into structured elements for vision-based GUI agents.
+  use_case: You want to feed an LLM a parsed view of a UI without relying on page markup.
+  level: advanced
+- name: Page Agent
+  url: https://github.com/alibaba/page-agent
+  description: JavaScript GUI agent that lives inside a web page and acts on it from text DOM data.
+  use_case: You want to add a natural-language agent to your own web app without screenshots.
+  level: beginner
+- name: Playwright MCP
+  url: https://github.com/microsoft/playwright-mcp
+  description: MCP server that lets agents control a browser through Playwright.
+  use_case: You want any MCP client to browse, click and fill forms.
+  level: beginner
+- name: Skyvern
+  url: https://github.com/Skyvern-AI/skyvern
+  description: Automates browser-based workflows using LLMs and computer vision.
+  use_case: You want to automate sites that have no API and change often.
+  level: intermediate
+- name: Stagehand
+  url: https://github.com/browserbase/stagehand
+  description: SDK for acting on and extracting data from web pages with natural language mixed with code.
+  use_case: You want browser automation that is partly AI-driven and partly scripted.
+  level: intermediate
+- name: Steel Browser
+  url: https://github.com/steel-dev/steel-browser
+  description: Open-source browser API that manages sessions and Chrome instances for agents and apps.
+  use_case: You want to self-host the browser backend for your web agents.
+  level: intermediate

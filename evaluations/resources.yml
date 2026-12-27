@@ -1,0 +1,60 @@
+- name: AgentBench
+  url: https://github.com/THUDM/AgentBench
+  description: A benchmark that evaluates LLMs as agents across several interactive environments.
+  use_case: You want to compare models on multi-turn agent tasks.
+  level: advanced
+- name: DeepEval
+  url: https://github.com/confident-ai/deepeval
+  description: A Python framework for unit-testing LLM apps and agents with built-in metrics.
+  use_case: You want pytest-style tests for agent and RAG output quality.
+  level: beginner
+- name: Inspect
+  url: https://github.com/UKGovernmentBEIS/inspect_ai
+  description: An evaluation framework from the UK AI Security Institute with tool use, multi-turn and model-graded scoring.
+  use_case: You want to write and run rigorous evals for models or agents.
+  level: intermediate
+- name: Langfuse
+  url: https://github.com/langfuse/langfuse
+  description: An open-source platform for tracing, evaluating and managing prompts for LLM apps and agents.
+  use_case: You want to see what your agent did on each run and score it.
+  level: intermediate
+- name: MLflow
+  url: https://github.com/mlflow/mlflow
+  description: An open-source platform for tracking, tracing and evaluating agents, LLMs and ML models.
+  use_case: You already use MLflow and want agent tracing and evaluation in the same place.
+  level: intermediate
+- name: OpenTelemetry GenAI semantic conventions
+  url: https://github.com/open-telemetry/semantic-conventions-genai
+  description: Standard span, metric and event names for GenAI clients and MCP, so traces work across tools.
+  use_case: You want vendor-neutral tracing for your agent.
+  level: advanced
+- name: Opik
+  url: https://github.com/comet-ml/opik
+  description: A tool to debug, evaluate and monitor LLM apps, RAG systems and agent workflows.
+  use_case: You want tracing and automated evals you can self-host.
+  level: intermediate
+- name: Phoenix
+  url: https://github.com/Arize-ai/phoenix
+  description: An open-source tool for AI observability and evaluation, with tracing of agent runs.
+  use_case: You want to inspect and debug LLM traces locally.
+  level: intermediate
+- name: Ragas
+  url: https://github.com/vibrantlabsai/ragas
+  description: A library of metrics and test data tools for evaluating LLM and RAG applications.
+  use_case: You want to measure the quality of a retrieval pipeline.
+  level: intermediate
+- name: SWE-bench
+  url: https://github.com/SWE-bench/SWE-bench
+  description: A benchmark that tests whether models can resolve real GitHub issues.
+  use_case: You want a standard test of a coding agent on real repositories.
+  level: intermediate
+- name: Tau2-bench
+  url: https://github.com/sierra-research/tau2-bench
+  description: A benchmark for tool-agent-user interaction in domains such as airline and retail support.
+  use_case: You want to test an agent that follows policy while talking to a user and calling tools.
+  level: advanced
+- name: Terminal-Bench
+  url: https://github.com/harbor-framework/terminal-bench
+  description: A benchmark of hard, evolving tasks that measure how well agents work in a terminal.
+  use_case: You want to compare terminal-based agents on difficult tasks.
+  level: intermediate

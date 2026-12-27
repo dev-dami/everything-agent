@@ -1,0 +1,60 @@
+- name: Agent Sandbox
+  url: https://github.com/kubernetes-sigs/agent-sandbox
+  description: Kubernetes SIG Apps project with a Sandbox custom resource and controller for isolated, stateful, single-instance workloads.
+  use_case: You run agent runtimes on Kubernetes and want a standard sandbox API.
+  level: advanced
+- name: BoxLite
+  url: https://github.com/boxlite-ai/boxlite
+  description: Embeddable micro-VM runtime that runs any OCI image and keeps its state across agent turns.
+  use_case: You want hardware isolation without a daemon, inside your own app.
+  level: intermediate
+- name: Cloudflare Sandbox SDK
+  url: https://github.com/cloudflare/sandbox-sdk
+  description: SDK for running sandboxed code environments on Cloudflare's edge network.
+  use_case: You already deploy on Cloudflare and need a place for agents to run code.
+  level: intermediate
+- name: CubeSandbox
+  url: https://github.com/TencentCloud/CubeSandbox
+  description: Self-hosted sandbox service built on RustVMM and KVM, compatible with the E2B SDK.
+  use_case: You want to host many hardware-isolated sandboxes yourself with an E2B-style API.
+  level: advanced
+- name: E2B
+  url: https://github.com/e2b-dev/E2B
+  description: Open-source secure cloud environments where agents can run code and tools.
+  use_case: You want a hosted or self-hosted sandbox API with ready SDKs.
+  level: beginner
+- name: Firecracker
+  url: https://github.com/firecracker-microvm/firecracker
+  description: Virtual machine monitor that starts small, secure microVMs quickly.
+  use_case: You are building your own sandbox layer and want KVM-based isolation.
+  level: advanced
+- name: gVisor
+  url: https://github.com/gvisor/gvisor
+  description: Application kernel for containers that intercepts system calls to add a security boundary.
+  use_case: You want stronger isolation than plain containers without a full VM.
+  level: advanced
+- name: Kata Containers
+  url: https://github.com/kata-containers/kata-containers
+  description: Container runtime that runs each pod or container in a lightweight virtual machine.
+  use_case: You want VM isolation while keeping container tooling and Kubernetes.
+  level: advanced
+- name: Microsandbox
+  url: https://github.com/superradcompany/microsandbox
+  description: Local-first microVM runtime for untrusted workloads such as agents and user code, with fork and snapshot.
+  use_case: You want to run agent code in microVMs on your own Linux, macOS or Windows machine.
+  level: intermediate
+- name: OpenSandbox
+  url: https://github.com/opensandbox-group/OpenSandbox
+  description: Sandbox runtime with one API for running code, commands, files and browsers, on Docker or Kubernetes.
+  use_case: You want self-hosted sandboxes with multi-language SDKs.
+  level: intermediate
+- name: Sandcastle
+  url: https://github.com/mattpocock/sandcastle
+  description: TypeScript library that runs a coding agent inside a sandbox so it can work unattended.
+  use_case: You want to leave a coding agent running in isolation and review its commits later.
+  level: intermediate
+- name: Wasmer
+  url: https://github.com/wasmerio/wasmer
+  description: WebAssembly runtime that can serve as a fast, lightweight sandbox for apps and agents.
+  use_case: You want capability-limited sandboxes based on WebAssembly rather than VMs.
+  level: advanced

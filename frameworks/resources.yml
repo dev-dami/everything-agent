@@ -1,0 +1,60 @@
+- name: Claude Agent SDK for Python
+  url: https://github.com/anthropics/claude-agent-sdk-python
+  description: Python SDK for building agents on the same loop and tools that power Claude Code.
+  use_case: You want to embed a ready-made coding-style agent loop in your own Python app.
+  level: intermediate
+- name: CrewAI
+  url: https://github.com/crewAIInc/crewAI
+  description: Python framework that organises role-based agents into crews that work on tasks together.
+  use_case: You want a quick multi-agent setup described as roles, goals and tasks.
+  level: beginner
+- name: Flue
+  url: https://github.com/withastro/flue
+  description: TypeScript agent harness framework where an agent is a function composed from a model, sandbox, skills and tools.
+  use_case: You want to build autonomous TypeScript agents that run inside a sandbox.
+  level: intermediate
+- name: Google Agent Development Kit (Python)
+  url: https://github.com/google/adk-python
+  description: Code-first Python toolkit for building, evaluating and deploying agents.
+  use_case: You want one toolkit that covers agent code, evaluation and deployment.
+  level: intermediate
+- name: Haystack
+  url: https://github.com/deepset-ai/haystack
+  description: Open-source framework that builds LLM applications and agents from modular pipelines and components.
+  use_case: You want explicit, inspectable pipelines for retrieval-heavy agents.
+  level: intermediate
+- name: LangGraph
+  url: https://github.com/langchain-ai/langgraph
+  description: Library for building stateful, long-running agents as graphs of nodes and edges.
+  use_case: You need control over agent flow, branching, state and human review steps.
+  level: intermediate
+- name: Mastra
+  url: https://github.com/mastra-ai/mastra
+  description: TypeScript framework for AI applications and agents with workflows, memory and tools.
+  use_case: You build agents in TypeScript and want one framework for the whole app.
+  level: intermediate
+- name: Microsoft Agent Framework
+  url: https://github.com/microsoft/agent-framework
+  description: Multi-language framework for building and orchestrating agents and multi-agent workflows in .NET and Python.
+  use_case: You work in .NET or Python and want agents plus graph-style workflows in one framework.
+  level: intermediate
+- name: OpenAI Agents SDK (JavaScript)
+  url: https://github.com/openai/openai-agents-js
+  description: Lightweight TypeScript framework for multi-agent workflows and voice agents.
+  use_case: You want handoffs and guardrails between agents in a Node or browser project.
+  level: beginner
+- name: OpenAI Agents SDK (Python)
+  url: https://github.com/openai/openai-agents-python
+  description: Lightweight Python framework for multi-agent workflows built on agents, handoffs and guardrails.
+  use_case: You want a small, readable API for a first multi-agent app in Python.
+  level: beginner
+- name: Pydantic AI
+  url: https://github.com/pydantic/pydantic-ai
+  description: Typed Python agent framework with structured outputs and support for many model providers.
+  use_case: You want type-checked agent inputs and outputs and a provider-neutral setup.
+  level: intermediate
+- name: smolagents
+  url: https://github.com/huggingface/smolagents
+  description: Small Hugging Face library for agents that write their actions as code.
+  use_case: You want to learn how a code-writing agent works from a short code base.
+  level: beginner

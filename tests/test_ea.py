@@ -68,5 +68,12 @@ class Render(Base):
         self.assertNotIn("Alpha", (ea.ROOT / "RADAR.md").read_text())
 
 
+class Pages(Base):
+    def test_broken_link_is_reported(self):
+        (ea.ROOT / "a.md").write_text("[ok](b.md#part) [web](https://example.com) [bad](nope.md)")
+        (ea.ROOT / "b.md").write_text("# B")
+        self.assertEqual(ea.pages(), (["a.md: broken link nope.md"], 2))
+
+
 if __name__ == "__main__":
     unittest.main()

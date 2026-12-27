@@ -1,0 +1,68 @@
+- name: Conductor
+  url: https://github.com/conductor-oss/conductor
+  description: Open-source durable workflow and agent orchestration engine.
+  use_case: You want long-running agent workflows that survive failures and can be retried.
+  level: advanced
+- name: DBOS Transact for Python
+  url: https://github.com/dbos-inc/dbos-transact-py
+  description: Library for database-backed durable Python workflows.
+  use_case: You want durable agent steps without running a separate orchestration server.
+  level: intermediate
+- name: Effective harnesses for long-running agents
+  url: https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents
+  description: Anthropic engineering post on an initializer agent and an incremental agent that make steady progress across many context windows.
+  use_case: You need an agent to keep working across many sessions without losing its place.
+  level: intermediate
+  license: Not stated
+  status: stable
+- name: Hatchet
+  url: https://github.com/hatchet-dev/hatchet
+  description: Orchestration engine for background tasks, agents and durable workflows.
+  use_case: You want queues and durable tasks for agent jobs in a single platform.
+  level: intermediate
+- name: Hosting the Agent SDK
+  url: https://platform.claude.com/docs/en/agent-sdk/hosting
+  description: Official guide to deploying the Claude Agent SDK, covering session persistence, scaling, observability and multi-tenant isolation.
+  use_case: You are moving an SDK-based agent into production on Docker, Kubernetes or a sandbox provider.
+  level: advanced
+  license: Not stated
+  status: active
+- name: Inngest
+  url: https://github.com/inngest/inngest
+  description: Workflow orchestration platform for stateful step functions and AI workflows.
+  use_case: You want event-driven, retryable steps for agent jobs.
+  level: intermediate
+- name: LangGraph persistence
+  url: https://docs.langchain.com/oss/python/langgraph/persistence
+  description: Official guide to LangGraph checkpointers and stores, which give agents short-term and long-term memory.
+  use_case: You want to pause, resume and replay agent runs and keep state between sessions.
+  level: intermediate
+  license: Not stated
+  status: active
+- name: LiteLLM
+  url: https://github.com/BerriAI/litellm
+  description: Self-hosted AI gateway with one OpenAI-compatible endpoint for 100+ model providers, MCP tools and A2A agents.
+  use_case: You want one place to route, budget and log calls across model providers.
+  level: intermediate
+- name: Portkey AI Gateway
+  url: https://github.com/Portkey-AI/gateway
+  description: AI gateway that routes to many LLMs and adds guardrails.
+  use_case: You want routing, fallbacks and guardrails in front of your model calls.
+  level: intermediate
+- name: Restate
+  url: https://github.com/restatedev/restate
+  description: Platform for building resilient applications that tolerate infrastructure failures.
+  use_case: You want durable execution for agent steps with exactly-once style retries.
+  level: advanced
+- name: Temporal
+  url: https://github.com/temporalio/temporal
+  description: Durable execution service that keeps workflow state through crashes and restarts.
+  use_case: You need agent runs that last hours or days and recover from failures.
+  level: advanced
+- name: Temporal AI Cookbook
+  url: https://docs.temporal.io/ai/cookbook
+  description: Temporal documentation with worked recipes for building AI and agent applications on durable execution.
+  use_case: You want concrete patterns for durable agents before adopting Temporal.
+  level: intermediate
+  license: Not stated
+  status: active

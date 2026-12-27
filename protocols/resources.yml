@@ -1,0 +1,55 @@
+- name: A2A Protocol
+  url: https://github.com/a2aproject/A2A
+  description: An open protocol for agents built on different frameworks to discover each other and exchange tasks.
+  use_case: You need agents from different vendors or frameworks to work together.
+  level: intermediate
+- name: A2A Python SDK
+  url: https://github.com/a2aproject/a2a-python
+  description: The official Python SDK for building A2A clients and agent servers.
+  use_case: You want to expose or call an A2A agent from Python.
+  level: intermediate
+- name: AG-UI
+  url: https://github.com/ag-ui-protocol/ag-ui
+  description: An event-based protocol that connects agents to user-facing apps and streams their state.
+  use_case: You want any agent backend to drive a web or mobile interface.
+  level: intermediate
+- name: Agent Client Protocol
+  url: https://github.com/agentclientprotocol/agent-client-protocol
+  description: A protocol that standardises how code editors talk to coding agents.
+  use_case: You build an editor or an agent and want them to work together without custom glue.
+  level: intermediate
+- name: AGENTS.md
+  url: https://github.com/agentsmd/agents.md
+  description: A simple open format for giving coding agents project instructions in a plain Markdown file.
+  use_case: You want one instruction file that many coding agents read.
+  level: beginner
+- name: MCP Inspector
+  url: https://github.com/modelcontextprotocol/inspector
+  description: A tool for testing and debugging MCP servers from a web app, a CLI or a terminal UI.
+  use_case: You are building an MCP server and need to try its tools by hand.
+  level: beginner
+- name: MCP Python SDK
+  url: https://github.com/modelcontextprotocol/python-sdk
+  description: The official Python SDK for writing MCP servers and clients.
+  use_case: You want to expose tools or data to agents over MCP from Python.
+  level: beginner
+- name: MCP reference servers
+  url: https://github.com/modelcontextprotocol/servers
+  description: Reference MCP server implementations that show how to build and run servers.
+  use_case: You want working examples to copy or learn from.
+  level: beginner
+- name: MCP Registry
+  url: https://github.com/modelcontextprotocol/registry
+  description: A community-driven registry service where MCP servers are published and discovered.
+  use_case: You want to publish an MCP server or find one.
+  level: intermediate
+- name: MCP specification
+  url: https://github.com/modelcontextprotocol/modelcontextprotocol
+  description: The source repository for the Model Context Protocol specification and documentation.
+  use_case: You need the exact rules of the protocol or want to propose a change.
+  level: advanced
+- name: MCP TypeScript SDK
+  url: https://github.com/modelcontextprotocol/typescript-sdk
+  description: The official TypeScript SDK for writing MCP servers and clients.
+  use_case: You want to build MCP servers or clients in Node.js.
+  level: beginner

@@ -1,0 +1,70 @@
+- name: A Practical Guide to Building AI Agents
+  url: https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/
+  description: OpenAI's guide to agent design, tools, orchestration and guardrails.
+  use_case: You are planning your first agent and want a checklist.
+  level: beginner
+  license: Not stated
+  status: stable
+- name: Building effective AI agents
+  url: https://www.anthropic.com/engineering/building-effective-agents
+  description: Anthropic's guide to agent patterns, from simple workflows to autonomous agents.
+  use_case: You want to know when to use a workflow and when to use an agent.
+  level: beginner
+  license: Not stated
+  status: stable
+- name: Effective context engineering for AI agents
+  url: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+  description: Anthropic's guide to choosing what goes into an agent's context at each step.
+  use_case: You want to keep an agent focused as its context grows.
+  level: intermediate
+  license: Not stated
+  status: stable
+- name: Function calling (Gemini API)
+  url: https://ai.google.dev/gemini-api/docs/function-calling
+  description: Google's documentation on letting Gemini models call functions you define.
+  use_case: You build on Gemini and need to wire up tools.
+  level: beginner
+  license: Not stated
+  status: stable
+- name: Function calling (OpenAI API)
+  url: https://platform.openai.com/docs/guides/function-calling
+  description: OpenAI's documentation on defining tools and handling model tool calls.
+  use_case: You build on OpenAI models and need to wire up tools.
+  level: beginner
+  license: Not stated
+  status: stable
+- name: How we built our multi-agent research system
+  url: https://www.anthropic.com/engineering/multi-agent-research-system
+  description: Anthropic describes how its multi-agent research feature was designed and tested.
+  use_case: You want real lessons from a production multi-agent design.
+  level: advanced
+  license: Not stated
+  status: stable
+- name: LLM Powered Autonomous Agents
+  url: https://lilianweng.github.io/posts/2023-06-23-agent/
+  description: Lilian Weng's long explainer on planning, memory and tool use in agents.
+  use_case: You want a clear mental model of the parts of an agent.
+  level: intermediate
+  license: Not stated
+  status: stable
+- name: 'Prompt Engineering Guide: Agents'
+  url: https://www.promptingguide.ai/agents
+  description: Short guide to agent components, with links to further reading.
+  use_case: You want a quick map of agent terms and patterns.
+  level: beginner
+  license: Not stated
+  status: stable
+- name: Tool use with Claude
+  url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+  description: Anthropic's documentation on how Claude calls tools and returns results.
+  use_case: You build on Claude and need to understand the tool-call loop.
+  level: beginner
+  license: Not stated
+  status: stable
+- name: Writing effective tools for AI agents
+  url: https://www.anthropic.com/engineering/writing-tools-for-agents
+  description: Anthropic's advice on designing, testing and improving tools agents use.
+  use_case: Your agent misuses its tools and you want better tool design.
+  level: intermediate
+  license: Not stated
+  status: stable

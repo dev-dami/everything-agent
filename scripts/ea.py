@@ -4,6 +4,7 @@
   validate         check every <category>/resources.yml
   refresh          update data/metadata.json from the GitHub API
   links            check that non-GitHub links open
+  pages            check links between our own pages
   render           rebuild the generated tables and RADAR.md
 """
 import concurrent.futures as cf
@@ -156,6 +157,19 @@ def links():
         return [e for e in ex.map(check_link, urls) if e], len(urls)
 
 
+def pages():
+    errors, n = [], 0
+    for page in sorted(ROOT.rglob("*.md")):
+        text = re.sub(r"```.*?```", "", page.read_text(), flags=re.S)
+        for target in re.findall(r"\]\(([^)\s]+)\)", text):
+            if re.match(r"[a-z]+:", target) or target.startswith("#"):
+                continue
+            n += 1
+            if not (page.parent / target.split("#")[0]).exists():
+                errors.append(f"{page.relative_to(ROOT)}: broken link {target}")
+    return errors, n
+
+
 def status(r, meta, today):
     if "status" in r:
         return r["status"].capitalize()
@@ -210,10 +224,10 @@ def main(argv):
     if cmd == "render":
         render()
         return 0
-    if cmd not in ("validate", "refresh", "links"):
+    if cmd not in ("validate", "refresh", "links", "pages"):
         print(__doc__)
         return 2
-    errors, n = {"validate": validate, "refresh": refresh, "links": links}[cmd]()
+    errors, n = {"validate": validate, "refresh": refresh, "links": links, "pages": pages}[cmd]()
     print("\n".join(errors) or f"{cmd}: {n} ok")
     return bool(errors)
 

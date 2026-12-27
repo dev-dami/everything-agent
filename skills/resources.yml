@@ -1,0 +1,96 @@
+- name: Agent Skills documentation
+  url: https://agentskills.io/home
+  description: Overview of the open Agent Skills format and how agents load skills.
+  use_case: You want to understand what a skill is before you write or install one.
+  level: beginner
+  license: Not stated
+  status: active
+- name: Agent Skills specification
+  url: https://agentskills.io/specification
+  description: The format rules for a skill folder and its SKILL.md file.
+  use_case: You are writing a skill or a tool that reads skills and need the exact format.
+  level: intermediate
+  license: Not stated
+  status: active
+- name: agent-skills (Addy Osmani)
+  url: https://github.com/addyosmani/agent-skills
+  description: Engineering skills for coding agents, covering the stages of building software.
+  use_case: You want a general engineering skill set to improve a coding agent's habits.
+  level: beginner
+- name: agents (wshobson)
+  url: https://github.com/wshobson/agents
+  description: Marketplace of plugins, agents, skills and commands for several coding agents.
+  use_case: You want a large catalogue of ready skills and plugins to pick from.
+  level: intermediate
+- name: agentskills
+  url: https://github.com/agentskills/agentskills
+  description: Source repository for the Agent Skills specification and documentation.
+  use_case: You want to follow or propose changes to the format.
+  level: intermediate
+- name: Claude Code skills guide
+  url: https://code.claude.com/docs/en/skills
+  description: Claude Code documentation on creating, installing and using skills.
+  use_case: You use Claude Code and want to add skills to it.
+  level: beginner
+  license: Not stated
+  status: active
+- name: ffmpeg-skill
+  url: https://github.com/kajisho5/ffmpeg-skill
+  description: Skill that edits video with a local FFmpeg and checks the file it writes.
+  use_case: You want an agent to edit video on your machine without uploading it.
+  level: intermediate
+- name: gstack
+  url: https://github.com/garrytan/gstack
+  description: Skills for code review, QA and a guard against destructive commands.
+  use_case: You want review and safety checks around agent-written code.
+  level: intermediate
+- name: humanizer
+  url: https://github.com/blader/humanizer
+  description: Skill that removes signs of AI-generated writing from text.
+  use_case: You want an agent to edit its own prose so it reads less machine-made.
+  level: beginner
+- name: impeccable
+  url: https://github.com/pbakaus/impeccable
+  description: Design vocabulary skills for steering, critiquing and auditing UI work.
+  use_case: You want an agent to review and refine interface design with clear terms.
+  level: intermediate
+- name: last30days-skill
+  url: https://github.com/mvanhorn/last30days-skill
+  description: Skill that researches a topic across Reddit, X, YouTube and other sites.
+  use_case: You want recent community discussion on a topic gathered by your agent.
+  level: beginner
+- name: Microsoft skills
+  url: https://github.com/microsoft/skills
+  description: Skills, custom agents and MCP configs for agents working with Azure SDKs and Foundry.
+  use_case: You build on Azure and want agents grounded in current SDK patterns.
+  level: intermediate
+- name: planning-with-files
+  url: https://github.com/OthmanAdi/planning-with-files
+  description: Markdown planning skill that lets work resume after a context reset.
+  use_case: You run long tasks and need the plan to survive a cleared context.
+  level: beginner
+- name: ponytail
+  url: https://github.com/DietrichGebert/ponytail
+  description: Skill that pushes an agent to write less code.
+  use_case: You want smaller diffs and fewer unneeded abstractions from your agent.
+  level: beginner
+- name: skills (Anthropic)
+  url: https://github.com/anthropics/skills
+  description: Anthropic's public repository of example and document-handling skills.
+  use_case: You want official examples of how a skill is built.
+  level: beginner
+- name: skills CLI
+  url: https://github.com/vercel-labs/skills
+  description: Command line tool that installs skills into many coding agents and searches skills.sh.
+  use_case: You want one command to install the same skill into different agents.
+  level: beginner
+- name: Superpowers
+  url: https://github.com/obra/superpowers
+  description: Software development method built from composable skills, for many coding agents.
+  use_case: You want a full workflow from spec to tested code driven by skills.
+  level: intermediate
+- name: taste-skill
+  url: https://github.com/Leonxlnx/taste-skill
+  description: Skills for art direction, reference images and browser checks on web pages.
+  use_case: You want agent-built pages to look designed instead of generic.
+  level: intermediate

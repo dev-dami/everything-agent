@@ -1,0 +1,78 @@
+- name: 'Agent Skills overview: Equipping agents with Agent Skills'
+  url: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+  description: Anthropic explains the Agent Skills format and how agents load skills.
+  use_case: You want to understand SKILL.md before writing one.
+  level: beginner
+  license: Not stated
+  status: stable
+- name: agents-towards-production
+  url: https://github.com/NirDiamant/agents-towards-production
+  description: Code-first tutorials for taking agents from prototype to production.
+  use_case: You have a working agent and need to deploy it.
+  level: intermediate
+- name: AI Agents Course
+  url: https://huggingface.co/learn/agents-course
+  description: Hugging Face's free course on building agents with several frameworks.
+  use_case: You want a free, hands-on introduction with exercises.
+  level: beginner
+  license: Not stated
+  status: stable
+- name: ai-agent-book
+  url: https://github.com/bojieli/ai-agent-book
+  description: Book on agent design and engineering, in Chinese, with code.
+  use_case: You read Chinese and want a full book on agent engineering.
+  level: intermediate
+- name: ai-agents-for-beginners
+  url: https://github.com/microsoft/ai-agents-for-beginners
+  description: Eighteen lessons with code for building your first agents.
+  use_case: You are new to agents and want a structured course.
+  level: beginner
+- name: awesome-agent-skills
+  url: https://github.com/heilcheng/awesome-agent-skills
+  description: List of skill directories and tutorials for coding agents.
+  use_case: You want to find skills or learn how to write them.
+  level: beginner
+- name: awesome-claude-code
+  url: https://github.com/hesreallyhim/awesome-claude-code
+  description: List of Claude Code commands, skills, hooks and workflows.
+  use_case: You use Claude Code and want ideas for your setup.
+  level: beginner
+- name: awesome-cli-coding-agents
+  url: https://github.com/bradAGI/awesome-cli-coding-agents
+  description: Directory of terminal coding agents and the tools that run them.
+  use_case: You are choosing a terminal coding agent.
+  level: beginner
+- name: awesome-harness-engineering
+  url: https://github.com/ai-boost/awesome-harness-engineering
+  description: 'List on harness engineering: patterns, evals, memory, MCP and permissions.'
+  use_case: You want to go deeper on how agent harnesses are built.
+  level: advanced
+- name: claude-cookbooks
+  url: https://github.com/anthropics/claude-cookbooks
+  description: Notebooks showing how to build with Claude, including agents and tools.
+  use_case: You learn from runnable examples on Claude.
+  level: intermediate
+- name: DeepLearning.AI short courses
+  url: https://www.deeplearning.ai/short-courses/
+  description: Short courses from DeepLearning.AI, many on agents and agentic workflows.
+  use_case: You want short, focused lessons on one agent topic.
+  level: beginner
+  license: Not stated
+  status: stable
+- name: GenAI_Agents
+  url: https://github.com/NirDiamant/GenAI_Agents
+  description: Tutorials and implementations of agent techniques, from simple bots to multi-agent systems.
+  use_case: You want many small worked examples to read and run.
+  level: intermediate
+- name: Large Language Model Agents MOOC (Fall 2024)
+  url: https://llmagents-learning.org/f24
+  description: UC Berkeley course with recorded lectures on LLM agents.
+  use_case: You want university-level lectures on agent foundations.
+  level: advanced
+  license: Not stated
+  status: stable
+- name: openai-cookbook
+  url: https://github.com/openai/openai-cookbook
+  description: Examples and guides for building with the OpenAI API, including tools and agents.
+  use_case: You learn from runnable examples on OpenAI models.
+  level: intermediate

@@ -1,0 +1,112 @@
+- name: A Survey of Context Engineering for Large Language Models
+  url: https://arxiv.org/abs/2507.13334
+  description: Survey of methods for gathering, processing and managing context for LLMs.
+  use_case: You want a map of context engineering research.
+  level: intermediate
+  license: arXiv non-exclusive license
+  status: stable
+- name: 'Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models'
+  url: https://arxiv.org/abs/2510.04618
+  description: Treats context as an evolving playbook that agents update from experience.
+  use_case: You want agents that improve without weight updates.
+  level: advanced
+  license: CC BY 4.0
+  status: stable
+- name: 'AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation'
+  url: https://arxiv.org/abs/2308.08155
+  description: Framework paper on building applications from conversing agents.
+  use_case: You are designing a multi-agent system.
+  level: intermediate
+  license: CC BY 4.0
+  status: stable
+- name: Executable Code Actions Elicit Better LLM Agents
+  url: https://arxiv.org/abs/2402.01030
+  description: Shows agents do better when actions are written as executable code.
+  use_case: You are choosing between JSON tool calls and code actions.
+  level: intermediate
+  license: CC BY 4.0
+  status: stable
+- name: 'Generative Agents: Interactive Simulacra of Human Behavior'
+  url: https://arxiv.org/abs/2304.03442
+  description: Agents with memory, reflection and planning simulate believable behaviour.
+  use_case: You want to see a memory and reflection architecture.
+  level: intermediate
+  license: arXiv non-exclusive license
+  status: stable
+- name: 'MemGPT: Towards LLMs as Operating Systems'
+  url: https://arxiv.org/abs/2310.08560
+  description: Manages context like virtual memory so agents work past their window.
+  use_case: You are designing long-term agent memory.
+  level: intermediate
+  license: CC BY 4.0
+  status: stable
+- name: 'OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments'
+  url: https://arxiv.org/abs/2404.07972
+  description: Benchmark of real computer tasks across operating systems.
+  use_case: You are evaluating computer-use agents.
+  level: advanced
+  license: CC BY 4.0
+  status: stable
+- name: 'ReAct: Synergizing Reasoning and Acting in Language Models'
+  url: https://arxiv.org/abs/2210.03629
+  description: Interleaves reasoning steps with actions, the basis of many agent loops.
+  use_case: You want the origin of the think-act-observe loop.
+  level: beginner
+  license: CC BY 4.0
+  status: stable
+- name: 'Reflexion: Language Agents with Verbal Reinforcement Learning'
+  url: https://arxiv.org/abs/2303.11366
+  description: Agents learn from written self-feedback kept in memory between tries.
+  use_case: You want agents that learn from failed attempts.
+  level: intermediate
+  license: CC BY 4.0
+  status: stable
+- name: Small Language Models are the Future of Agentic AI
+  url: https://arxiv.org/abs/2506.02153
+  description: Argues small models suit many agent tasks and can cut cost.
+  use_case: You are weighing model size for an agent.
+  level: intermediate
+  license: CC BY 4.0
+  status: stable
+- name: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering'
+  url: https://arxiv.org/abs/2405.15793
+  description: Shows how interface design for the agent affects coding results.
+  use_case: You are designing tools for a coding agent.
+  level: intermediate
+  license: CC BY 4.0
+  status: stable
+- name: 'SWE-bench: Can Language Models Resolve Real-World GitHub Issues?'
+  url: https://arxiv.org/abs/2310.06770
+  description: Benchmark built from real GitHub issues and their tests.
+  use_case: You need to understand the main coding-agent benchmark.
+  level: intermediate
+  license: CC BY 4.0
+  status: stable
+- name: 'Toolformer: Language Models Can Teach Themselves to Use Tools'
+  url: https://arxiv.org/abs/2302.04761
+  description: Model learns when and how to call external APIs on its own.
+  use_case: You want the foundations of tool calling.
+  level: intermediate
+  license: arXiv non-exclusive license
+  status: stable
+- name: 'WebArena: A Realistic Web Environment for Building Autonomous Agents'
+  url: https://arxiv.org/abs/2307.13854
+  description: Self-hosted web environment and tasks for testing browser agents.
+  use_case: You are evaluating web agents.
+  level: intermediate
+  license: arXiv non-exclusive license
+  status: stable
+- name: Why Do Multi-Agent LLM Systems Fail?
+  url: https://arxiv.org/abs/2503.13657
+  description: Studies failure modes of multi-agent systems and groups them.
+  use_case: You are debugging or evaluating a multi-agent system.
+  level: intermediate
+  license: CC BY-NC-ND 4.0
+  status: stable
+- name: 'τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains'
+  url: https://arxiv.org/abs/2406.12045
+  description: Tests agents on tool use and rule-following in dialogue with a simulated user.
+  use_case: You are testing customer-service style agents.
+  level: intermediate
+  license: CC BY 4.0
+  status: stable

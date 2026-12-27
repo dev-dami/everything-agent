@@ -1,0 +1,64 @@
+- name: Cisco MCP Scanner
+  url: https://github.com/cisco-ai-defense/mcp-scanner
+  description: A Python tool that scans MCP servers and tools for threats using YARA rules, an LLM and an API engine.
+  use_case: You want to check an MCP server before you connect an agent to it.
+  level: intermediate
+- name: failproofai
+  url: https://github.com/FailproofAI/failproofai
+  description: Captures agent harness runs and enforces policies, for example blocking destructive commands.
+  use_case: You want rules that stop a coding agent from deleting files or reading secrets.
+  level: intermediate
+- name: garak
+  url: https://github.com/NVIDIA/garak
+  description: A scanner that probes LLMs for weaknesses such as prompt injection and data leakage.
+  use_case: You want to test a model or endpoint for known failure modes.
+  level: intermediate
+- name: Guardrails AI
+  url: https://github.com/guardrails-ai/guardrails
+  description: A Python framework that validates LLM inputs and outputs against rules.
+  use_case: You need to check or structure model output before your app uses it.
+  level: intermediate
+- name: NeMo Guardrails
+  url: https://github.com/NVIDIA-NeMo/Guardrails
+  description: A library for adding programmable safety and security rails to LLM apps.
+  use_case: You want to control what an LLM app may say or do with configurable rails.
+  level: intermediate
+- name: OWASP Top 10 for Agentic Applications 2026
+  url: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+  description: A peer-reviewed list of the most critical security risks for autonomous and agentic AI systems.
+  use_case: You are threat modelling an agent and need a standard checklist of risks.
+  level: intermediate
+  license: Not stated
+  status: active
+- name: OWASP Top 10 for LLM Applications
+  url: https://github.com/GenAI-Security-Project/GenAI-LLM-Top10
+  description: The source repository for the OWASP Top 10 for LLM applications, 2026 edition.
+  use_case: You want the standard list of LLM application risks, such as prompt injection.
+  level: beginner
+- name: promptfoo
+  url: https://github.com/promptfoo/promptfoo
+  description: A CLI for testing prompts, agents and RAG apps, with red teaming and vulnerability scanning.
+  use_case: You want repeatable tests and red-team runs for your own agent in CI.
+  level: beginner
+- name: Purple Llama
+  url: https://github.com/meta-llama/PurpleLlama
+  description: An umbrella project of tools and evals for LLM security, including CyberSec Eval and Llama Guard.
+  use_case: You want open tools to measure and reduce LLM cybersecurity risk.
+  level: advanced
+- name: SkillSpector
+  url: https://github.com/NVIDIA/SkillSpector
+  description: A security scanner for agent skills that looks for vulnerabilities and malicious patterns.
+  use_case: You want to vet a skill before installing it.
+  level: beginner
+- name: Snyk Agent Scan
+  url: https://github.com/snyk/agent-scan
+  description: A scanner that checks agents, MCP servers and skills on your machine for prompt injection and vulnerabilities.
+  use_case: You installed MCP servers or skills and want to check them for risks.
+  level: beginner
+- name: The lethal trifecta for AI agents
+  url: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
+  description: An essay on why combining private data, untrusted content and external communication makes agents exploitable.
+  use_case: You are designing agent permissions and need a simple rule for what not to combine.
+  level: beginner
+  license: Not stated
+  status: stable
