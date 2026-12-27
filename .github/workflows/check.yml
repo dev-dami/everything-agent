@@ -1,10 +1,8 @@
-name: Check list
+name: Check
 on:
   pull_request:
   push:
     branches: [main]
-  schedule:
-    - cron: "17 5 * * 1"
 permissions:
   contents: read
 jobs:
@@ -12,6 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/check.py --online
+      - run: pip install pyyaml
+      - name: Validate resources and find duplicates
+        run: python3 scripts/ea.py validate
+      - name: Test the tooling
+        run: python3 -m unittest discover -s tests
+      - name: Test the recipes
+        run: |
+          for d in recipes/*/; do
+            python3 -m unittest discover -s "$d" -p 'test_*.py'
+          done
+      - name: Check that repositories exist and are not archived
+        run: python3 scripts/ea.py refresh
         env:
           GITHUB_TOKEN: ${{ github.token }}

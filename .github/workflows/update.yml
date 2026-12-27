@@ -1,0 +1,37 @@
+name: Update metadata
+on:
+  push:
+    branches: [main]
+    paths: ["*/resources.yml", "data/categories.yml", "scripts/ea.py"]
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: update-metadata
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyyaml
+      - name: Read GitHub metadata
+        id: refresh
+        continue-on-error: true
+        run: python3 scripts/ea.py refresh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Rebuild tables and commit
+        run: |
+          python3 scripts/ea.py render
+          git add -A
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update resource metadata and tables"
+          git push
+      - name: Check links outside GitHub
+        run: python3 scripts/ea.py links
+      - name: Fail if a repository is missing, moved or archived
+        if: steps.refresh.outcome == 'failure'
+        run: exit 1

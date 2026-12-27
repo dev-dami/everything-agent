@@ -1,5 +1,5 @@
-**What does it do?**
+**What does this add or change?**
 
-**Is it yours?** Yes / No
+**Did you make the thing you are adding?** Yes / No
 
-**Did you run it?** If yes, say what you did and what happened.
+**Have you used it?** If yes, say what you did and what happened.
