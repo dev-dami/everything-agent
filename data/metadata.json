@@ -56,7 +56,7 @@
  "ai-boost/awesome-harness-engineering": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "created": "2026-03-29"
  },
  "Aider-AI/aider": {
@@ -110,7 +110,7 @@
  "Arize-ai/phoenix": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "created": "2022-11-09"
  },
  "BerriAI/litellm": {
@@ -194,7 +194,7 @@
  "comet-ml/opik": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "created": "2023-05-10"
  },
  "conductor-oss/conductor": {
@@ -206,7 +206,7 @@
  "confident-ai/deepeval": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-21",
+  "pushed": "2026-12-27",
   "created": "2023-08-10"
  },
  "continuedev/continue": {
@@ -278,7 +278,7 @@
  "garrytan/gstack": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "created": "2026-03-11"
  },
  "GenAI-Security-Project/GenAI-LLM-Top10": {
@@ -302,7 +302,7 @@
  "google/adk-python": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "created": "2025-04-01"
  },
  "google/elephant-goldfish-model": {
@@ -362,7 +362,7 @@
  "kajisho5/ffmpeg-skill": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "created": "2026-09-03"
  },
  "kata-containers/kata-containers": {
@@ -398,7 +398,7 @@
  "langfuse/langfuse": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "created": "2023-05-18"
  },
  "Leonxlnx/taste-skill": {
@@ -422,7 +422,7 @@
  "mattpocock/sandcastle": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "created": "2026-03-17"
  },
  "mem0ai/mem0": {
@@ -440,7 +440,7 @@
  "microsoft/agent-framework": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "created": "2025-04-28"
  },
  "microsoft/ai-agents-for-beginners": {
@@ -452,7 +452,7 @@
  "microsoft/FreeHand": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "created": "2026-11-17"
  },
  "microsoft/LLMLingua": {
@@ -500,7 +500,7 @@
  "mksglu/context-mode": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "created": "2026-02-23"
  },
  "mlflow/mlflow": {
@@ -518,7 +518,7 @@
  "modelcontextprotocol/modelcontextprotocol": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "created": "2024-09-24"
  },
  "modelcontextprotocol/python-sdk": {
@@ -530,7 +530,7 @@
  "modelcontextprotocol/registry": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "created": "2025-02-05"
  },
  "modelcontextprotocol/servers": {
@@ -548,7 +548,7 @@
  "mvanhorn/last30days-skill": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "created": "2026-01-23"
  },
  "mvschwarz/openrig": {
@@ -656,7 +656,7 @@
  "OthmanAdi/planning-with-files": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "created": "2026-01-03"
  },
  "pbakaus/impeccable": {
@@ -794,7 +794,7 @@
  "topoteretes/cognee": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "created": "2023-08-16"
  },
  "trycua/cua": {
@@ -806,7 +806,7 @@
  "UKGovernmentBEIS/inspect_ai": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "created": "2023-11-14"
  },
  "upstash/context7": {
@@ -830,7 +830,7 @@
  "volcengine/OpenViking": {
   "license": "AGPL-3.0",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "created": "2026-01-05"
  },
  "wasmerio/wasmer": {
@@ -854,7 +854,7 @@
  "yamadashy/repomix": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "created": "2024-07-13"
  }
 }
