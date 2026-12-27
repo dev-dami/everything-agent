@@ -14,9 +14,9 @@ Read in December 2026, at the commits named on each page. Defaults change, so fo
 |---|---|---|---|
 | Language | Rust | TypeScript | TypeScript |
 | Tool calls in one step | Start during the stream; run alone unless marked parallel-safe | Start during the stream and can overlap | Parallel unless a tool is marked sequential |
-| Compaction starts | At 90% of the context window | With 15% of the window or 16,000 tokens left, whichever is more | With 16,384 tokens left |
+| Compaction starts | At 90% of the context window, or lower if configured | With 15% of the window left, or 16,000 tokens if that is more (windows of 32,000 tokens and up) | With 16,384 tokens left |
 | Approvals | Policy rules plus an approval mode | Allow, ask or deny rules; new agents allow almost everything | No built-in approval for each tool call; extensions can add it |
-| Built-in sandbox | Seatbelt on macOS, Bubblewrap and seccomp on Linux, restricted token on Windows when enabled | None | None by default |
+| Built-in sandbox | Available: Seatbelt on macOS, Bubblewrap and seccomp on Linux, a restricted token on Windows if turned on. The active policy decides when it applies | None | None by default |
 | Session storage | JSONL log | SQLite | JSONL file holding a tree |
 | Extended through | Hooks | Plugins and hooks | TypeScript extensions |
 
