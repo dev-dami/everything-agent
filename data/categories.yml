@@ -1,0 +1,15 @@
+# Folder, title and one-line summary for each resource category, in README order.
+- {id: fundamentals, title: Agent Fundamentals, summary: "Architecture, reasoning, tool calling and memory."}
+- {id: learning, title: Learning, summary: "Courses, tutorials and books."}
+- {id: research, title: Research, summary: "Papers that shaped how agents are built."}
+- {id: harnesses, title: Agent Harnesses, summary: "Claude Code, Codex, OpenCode and alternatives."}
+- {id: skills, title: Agent Skills, summary: "Reusable skills, SKILL.md files and collections."}
+- {id: frameworks, title: Frameworks, summary: "SDKs, orchestration and multi-agent systems."}
+- {id: infrastructure, title: Infrastructure, summary: "Sandboxes, runtimes, containers and VMs."}
+- {id: computer-use, title: Computer Use, summary: "Browser agents, desktop automation and GUI interaction."}
+- {id: context-engineering, title: Context Engineering, summary: "Context management, memory, retrieval and compression."}
+- {id: protocols, title: Protocols, summary: "MCP, A2A and interoperability."}
+- {id: security, title: Agent Security, summary: "Permissions, guardrails and prompt injection."}
+- {id: evaluations, title: Evaluations, summary: "Benchmarks, testing and observability."}
+- {id: production, title: Production Engineering, summary: "Deployment, persistence, scaling and reliability."}
+- {id: community, title: Community Showcase, summary: "Projects submitted by the people who make them."}
