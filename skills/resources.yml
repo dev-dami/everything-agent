@@ -61,7 +61,7 @@
   level: intermediate
 - name: last30days-skill
   url: https://github.com/mvanhorn/last30days-skill
-  description: Skill that researches a topic across Reddit, X, YouTube and other sites.
+  description: Skill that researches a topic across Reddit, X, YouTube and other sites. Some sources need your browser tokens or API keys.
   use_case: You want recent community discussion on a topic gathered by your agent.
   level: beginner
 - name: Microsoft skills

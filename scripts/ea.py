@@ -2,6 +2,7 @@
 """Everything Agent tooling.
 
   validate         check every <category>/resources.yml
+  new              check repositories that are not in data/metadata.json yet
   refresh          update data/metadata.json from the GitHub API
   links            check that non-GitHub links open
   pages            check links between our own pages
@@ -24,7 +25,10 @@ LEVELS = ("beginner", "intermediate", "advanced")
 REQUIRED = {"name", "url", "description", "use_case", "level"}
 OPTIONAL = {"license", "status", "submitted_by_maker"}
 STATUSES = ("active", "stable", "unmaintained")
-HYPE = re.compile(r"\b(best|fastest|ultimate|revolutionary|game.?changing|#1|most powerful)\b", re.I)
+HYPE = re.compile(r"\b(best|fastest|blazing|ultimate|revolutionary|game.?changing|state.of.the.art|powerful|polished)\b|#1\b", re.I)
+# Text goes into Markdown tables, so markup is refused instead of escaped.
+MARKUP = re.compile(r"[<>\[\]`\\\n\r]")
+URL = re.compile(r"https://[a-z0-9.-]+(/[^\s()<>\[\]\"'`|\\]*)?")
 GITHUB = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/?$")
 START, END = "<!-- generated:start -->", "<!-- generated:end -->"
 RADAR_DAYS = 180
@@ -76,8 +80,15 @@ def validate():
                 errors.append(f"{at}: {', '.join(bad)} must be text")
             if missing or bad:
                 continue
-            if not r["url"].startswith("https://"):
-                errors.append(f"{at}: url must start with https://")
+            if not URL.fullmatch(r["url"]):
+                errors.append(f"{at}: url must be a plain https:// link with a lowercase host and no brackets or spaces")
+            if re.match(r"https://(www\.)?github\.com/", r["url"]) and re.search(r"//www\.|[?#]|\.git/?$", r["url"]):
+                errors.append(f"{at}: use the plain form https://github.com/owner/repo")
+            for k in ("name", "description", "use_case", "license"):
+                if k in r and MARKUP.search(r[k]):
+                    errors.append(f"{at}: {k} must be plain text, without markup or line breaks")
+            if not isinstance(r.get("submitted_by_maker", False), bool):
+                errors.append(f"{at}: submitted_by_maker must be true or false")
             if r["level"] not in LEVELS:
                 errors.append(f"{at}: level must be one of {', '.join(LEVELS)}")
             for k in ("description", "use_case"):
@@ -108,7 +119,7 @@ def fetch_repo(repo):
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
             d = json.load(r)
-    except (urllib.error.URLError, TimeoutError) as e:
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
         return repo, None, f"{repo}: {e}"
     spdx = (d.get("license") or {}).get("spdx_id")
     meta = {"license": {None: "Not stated", "NOASSERTION": "Custom"}.get(spdx, spdx), "archived": d["archived"],
@@ -137,6 +148,13 @@ def refresh():
                 errors.append(err)
     meta_path().write_text(json.dumps(new, indent=1) + "\n")
     return errors, len(repos)
+
+
+def new():
+    """For pull requests: old entries that broke since are the weekly job's problem, not the contributor's."""
+    known = {k.lower() for k in json.loads(meta_path().read_text())} if meta_path().exists() else set()
+    repos = sorted({r for c in categories() for r in (repo_of(x["url"]) for x in load(c["id"])) if r and r.lower() not in known})
+    return [err for repo in repos for err in [fetch_repo(repo)[2]] if err], len(repos)
 
 
 def check_link(url):
@@ -204,7 +222,7 @@ def render(today=None):
         for r in items:
             m = meta.get(repo_of(r["url"]), {})
             lic = r.get("license") or m.get("license", "Unknown")
-            rows.append("| " + " | ".join([f"[{cell(r['name'])}]({r['url']})", cell(r["description"]), cell(r["use_case"]),
+            rows.append("| " + " | ".join([f"[{cell(r['name'])}]({r['url']})" + (" (by its maker)" if r.get("submitted_by_maker") else ""), cell(r["description"]), cell(r["use_case"]),
                         r["level"].capitalize(), cell(lic), status(r, meta, today)]) + " |")
             if m and (today - dt.date.fromisoformat(m["created"])).days <= RADAR_DAYS:
                 recent.append((m["created"], r, c["title"]))
@@ -224,10 +242,10 @@ def main(argv):
     if cmd == "render":
         render()
         return 0
-    if cmd not in ("validate", "refresh", "links", "pages"):
+    if cmd not in ("validate", "new", "refresh", "links", "pages"):
         print(__doc__)
         return 2
-    errors, n = {"validate": validate, "refresh": refresh, "links": links, "pages": pages}[cmd]()
+    errors, n = {"validate": validate, "new": new, "refresh": refresh, "links": links, "pages": pages}[cmd]()
     print("\n".join(errors) or f"{cmd}: {n} ok")
     return bool(errors)
 

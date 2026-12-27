@@ -52,6 +52,33 @@ class Validate(Base):
         self.assertError(GOOD.replace("Runs agents.", "5"), "must be text")
 
 
+    def test_injection_is_refused(self):
+        for bad in ("<script>x</script>.", "[x](javascript:alert(1)).", "![t](https://t.example/p.png).", "a `b`.", '"a\\nb."'):
+            self.assertError(GOOD.replace("Runs agents.", bad if bad[0] == '"' else f"'{bad}'"), "plain text")
+        for url in ("https://example.com/a) [x](javascript:alert(1)", "https://example.com/a b", "http://example.com", "javascript:alert(1)"):
+            self.assertError(GOOD.replace("https://github.com/a/alpha", f"'{url}'"), "plain https://")
+
+    def test_github_url_variants_are_refused(self):
+        for url in ("https://github.com/a/alpha.git", "https://www.github.com/a/alpha", "https://github.com/a/alpha?tab=x", "https://github.com/a/alpha#x"):
+            self.assertError(GOOD.replace("https://github.com/a/alpha", f"'{url}'"), "plain form")
+        self.assertError(GOOD + GOOD.replace("a/alpha", "A/Alpha/"), "duplicate")
+
+    def test_maker_flag_and_hype(self):
+        self.assertError(GOOD + "  submitted_by_maker: 'yes'\n", "true or false")
+        self.assertError(GOOD.replace("Runs agents.", "'The #1 agent.'"), "marketing")
+
+
+class New(Base):
+    def test_only_unknown_repositories_are_fetched(self):
+        self.put(GOOD + GOOD.replace("Alpha", "Beta").replace("/alpha", "/beta"))
+        (ea.ROOT / "data/metadata.json").write_text('{"A/Alpha": {}}')
+        asked, old = [], ea.fetch_repo
+        self.addCleanup(lambda: setattr(ea, "fetch_repo", old))
+        ea.fetch_repo = lambda r: (asked.append(r) or r, None, f"{r}: gone")
+        self.assertEqual(ea.new(), (["a/beta: gone"], 1))
+        self.assertEqual(asked, ["a/beta"])
+
+
 class Render(Base):
     def test_tables_status_and_radar(self):
         self.put(GOOD)

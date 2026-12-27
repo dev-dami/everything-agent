@@ -15,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install pyyaml
+      - run: python3 scripts/ea.py validate
       - name: Read GitHub metadata
         id: refresh
         continue-on-error: true
@@ -29,6 +30,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update resource metadata and tables"
+          git pull --rebase
           git push
       - name: Check links outside GitHub
         run: python3 scripts/ea.py links

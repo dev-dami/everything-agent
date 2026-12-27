@@ -31,7 +31,7 @@
   level: beginner
 - name: Crush
   url: https://github.com/charmbracelet/crush
-  description: Terminal coding agent from Charm with a polished interface and multi-model support.
+  description: Terminal coding agent from Charm that works with several model providers.
   use_case: You want a terminal agent with a refined interface that can switch models.
   level: beginner
 - name: DeepSeek Harness
@@ -66,7 +66,7 @@
   level: advanced
 - name: Kilo Code
   url: https://github.com/Kilo-Org/kilocode
-  description: Agentic engineering platform with an editor extension and a command line agent.
+  description: Coding agent for editors and the terminal.
   use_case: You want a coding agent in your editor with a wide choice of models.
   level: beginner
 - name: Mistral Vibe

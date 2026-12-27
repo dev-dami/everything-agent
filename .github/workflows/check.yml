@@ -22,7 +22,7 @@ jobs:
           for d in recipes/*/; do
             python3 -m unittest discover -s "$d" -p 'test_*.py'
           done
-      - name: Check that repositories exist and are not archived
-        run: python3 scripts/ea.py refresh
+      - name: Check that newly added repositories exist and are not archived
+        run: python3 scripts/ea.py new
         env:
           GITHUB_TOKEN: ${{ github.token }}
