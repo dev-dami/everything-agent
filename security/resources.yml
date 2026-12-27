@@ -23,6 +23,11 @@
   description: A library for adding programmable safety and security rails to LLM apps.
   use_case: You want to control what an LLM app may say or do with configurable rails.
   level: intermediate
+- name: numbat
+  url: https://github.com/perplexityai/numbat
+  description: Local monitor that records AI agent activity on a machine and flags it with rules, with optional blocking.
+  use_case: You need endpoint visibility into what coding agents run, with blocking off by default.
+  level: advanced
 - name: OWASP Top 10 for Agentic Applications 2026
   url: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
   description: A peer-reviewed list of the most critical security risks for autonomous and agentic AI systems.

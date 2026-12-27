@@ -43,6 +43,11 @@
   description: Local-first microVM runtime for untrusted workloads such as agents and user code, with fork and snapshot.
   use_case: You want to run agent code in microVMs on your own Linux, macOS or Windows machine.
   level: intermediate
+- name: NVX
+  url: https://github.com/microsoft/nvx
+  description: Ultra-light micro-VM sandbox from Microsoft Research for running untrusted workloads with hardware isolation.
+  use_case: You want a lightweight VM boundary around code an agent runs.
+  level: advanced
 - name: OpenSandbox
   url: https://github.com/opensandbox-group/OpenSandbox
   description: Sandbox runtime with one API for running code, commands, files and browsers, on Docker or Kubernetes.

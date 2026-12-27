@@ -17,4 +17,5 @@ Deployment, persistence, scaling and reliability.
 | [Restate](https://github.com/restatedev/restate) | Platform for building resilient applications that tolerate infrastructure failures. | You want durable execution for agent steps with exactly-once style retries. | Advanced | Custom | Active |
 | [Temporal](https://github.com/temporalio/temporal) | Durable execution service that keeps workflow state through crashes and restarts. | You need agent runs that last hours or days and recover from failures. | Advanced | MIT | Active |
 | [Temporal AI Cookbook](https://docs.temporal.io/ai/cookbook) | Temporal documentation with worked recipes for building AI and agent applications on durable execution. | You want concrete patterns for durable agents before adopting Temporal. | Intermediate | Not stated | Active |
+| [TokenEconomizer](https://github.com/microsoft/TokenEconomizer) | Research code from Microsoft Research and UC Berkeley that cuts coding agent token cost using past experience. | You want to lower the token cost of a coding agent across a sequence of tasks. | Advanced | MIT | Active |
 <!-- generated:end -->

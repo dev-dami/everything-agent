@@ -58,3 +58,8 @@
   description: A benchmark of hard, evolving tasks that measure how well agents work in a terminal.
   use_case: You want to compare terminal-based agents on difficult tasks.
   level: intermediate
+- name: WebsiteBench
+  url: https://github.com/TIGER-AI-Lab/WebsiteBench
+  description: Benchmark of 70 websites where an agent explores a site in a browser and rebuilds it, scored by hidden tests.
+  use_case: You want to test long-horizon browser and full-stack coding agents.
+  level: advanced

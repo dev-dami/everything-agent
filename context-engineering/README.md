@@ -16,6 +16,7 @@ Context management, memory, retrieval and compression.
 | [Mem0](https://github.com/mem0ai/mem0) | A memory layer for agents and apps that stores and retrieves user and session facts. | You want to add persistent memory to an agent with little code. | Beginner | Apache-2.0 | Active |
 | [OpenViking](https://github.com/volcengine/OpenViking) | A context database that joins agent memory, retrieval knowledge and skills in one store. | You want one place to manage memory, documents and skills for agents. | Advanced | AGPL-3.0 | Active |
 | [Repomix](https://github.com/yamadashy/repomix) | A tool that packs a whole repository into one file formatted for LLM input. | You want to hand a full codebase to a model in a single prompt. | Beginner | MIT | Active |
+| [ripwire](https://github.com/redhat-et/ripwire) | C++ command line tool and MCP server that maps a repo and checks edits to cut the context an agent reads. | You want a coding agent to read fewer files and see what an edit affects. | Intermediate | Apache-2.0 | Active |
 | [Serena](https://github.com/oraios/serena) | An MCP toolkit that gives coding agents symbol-level code search and editing through language servers. | Your agent wastes context grepping and reading whole files in a large codebase. | Intermediate | Custom | Active |
 | [Supermemory](https://github.com/supermemoryai/supermemory) | A memory and context engine with an API and app that can run locally. | You want a ready memory service rather than building your own store. | Beginner | MIT | Active |
 <!-- generated:end -->

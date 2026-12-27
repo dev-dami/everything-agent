@@ -17,4 +17,5 @@ Benchmarks, testing and observability.
 | [SWE-bench](https://github.com/SWE-bench/SWE-bench) | A benchmark that tests whether models can resolve real GitHub issues. | You want a standard test of a coding agent on real repositories. | Intermediate | MIT | Slow |
 | [Tau2-bench](https://github.com/sierra-research/tau2-bench) | A benchmark for tool-agent-user interaction in domains such as airline and retail support. | You want to test an agent that follows policy while talking to a user and calling tools. | Advanced | MIT | Active |
 | [Terminal-Bench](https://github.com/harbor-framework/terminal-bench) | A benchmark of hard, evolving tasks that measure how well agents work in a terminal. | You want to compare terminal-based agents on difficult tasks. | Intermediate | Apache-2.0 | Active |
+| [WebsiteBench](https://github.com/TIGER-AI-Lab/WebsiteBench) | Benchmark of 70 websites where an agent explores a site in a browser and rebuilds it, scored by hidden tests. | You want to test long-horizon browser and full-stack coding agents. | Advanced | Apache-2.0 | Active |
 <!-- generated:end -->

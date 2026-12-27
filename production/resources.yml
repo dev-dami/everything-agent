@@ -66,3 +66,8 @@
   level: intermediate
   license: Not stated
   status: active
+- name: TokenEconomizer
+  url: https://github.com/microsoft/TokenEconomizer
+  description: Research code from Microsoft Research and UC Berkeley that cuts coding agent token cost using past experience.
+  use_case: You want to lower the token cost of a coding agent across a sequence of tasks.
+  level: advanced

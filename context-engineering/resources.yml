@@ -53,6 +53,11 @@
   description: A tool that packs a whole repository into one file formatted for LLM input.
   use_case: You want to hand a full codebase to a model in a single prompt.
   level: beginner
+- name: ripwire
+  url: https://github.com/redhat-et/ripwire
+  description: C++ command line tool and MCP server that maps a repo and checks edits to cut the context an agent reads.
+  use_case: You want a coding agent to read fewer files and see what an edit affects.
+  level: intermediate
 - name: Serena
   url: https://github.com/oraios/serena
   description: An MCP toolkit that gives coding agents symbol-level code search and editing through language servers.

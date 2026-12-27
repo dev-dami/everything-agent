@@ -8,6 +8,7 @@
   description: Anthropic's coding agent for the terminal, with subagents, hooks, skills and MCP support.
   use_case: You want a full-featured terminal coding agent on Claude models.
   level: beginner
+  license: Proprietary
 - name: claude-squad
   url: https://github.com/smtg-ai/claude-squad
   description: Terminal app that manages several coding agents, each in its own workspace.
@@ -33,6 +34,11 @@
   description: Terminal coding agent from Charm with a polished interface and multi-model support.
   use_case: You want a terminal agent with a refined interface that can switch models.
   level: beginner
+- name: DeepSeek Harness
+  url: https://github.com/deepseek-ai/deepseek-harness
+  description: Open source agent harness from DeepSeek AI, built as a core with plugins and run from a web UI.
+  use_case: You want to try a plugin-based harness that is still in developer preview.
+  level: intermediate
 - name: DeerFlow
   url: https://github.com/bytedance/deer-flow
   description: Open source harness that runs sub-agents, memory and sandboxes for long research and coding tasks.

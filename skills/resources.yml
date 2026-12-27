@@ -34,6 +34,11 @@
   level: beginner
   license: Not stated
   status: active
+- name: Elephant-Goldfish Model
+  url: https://github.com/google/elephant-goldfish-model
+  description: Plugin where one agent drafts a spec from project context and fresh-context reviewers check it.
+  use_case: You want design documents reviewed by agents that lack your earlier conversation.
+  level: intermediate
 - name: ffmpeg-skill
   url: https://github.com/kajisho5/ffmpeg-skill
   description: Skill that edits video with a local FFmpeg and checks the file it writes.
