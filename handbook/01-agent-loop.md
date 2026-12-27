@@ -25,24 +25,25 @@ def run(task, tools, max_steps=20, max_tokens=200_000):
     for step in range(max_steps):
         reply = model(messages, tools)
         used += reply.tokens
-        messages.append(reply)
 
         if reply.truncated:
             return Stopped("output_cut_off", messages)
+        messages.append(reply)
         if not reply.tool_calls:
             return Finished(reply.text, messages)
-        if used > max_tokens:
-            return Stopped("token_budget", messages)
 
         for call in reply.tool_calls:
             messages.append(result(call.id, execute(call)))
+        if used > max_tokens:
+            return Stopped("token_budget", messages)
     return Stopped("step_limit", messages)
 ```
 
-This is pseudocode. The numbers are placeholders, so set yours from real runs. Three details matter:
+This is pseudocode. The numbers are placeholders, so set yours from real runs. Four details matter:
 
 - **Each result goes back to the model.** The [ReAct paper](https://arxiv.org/abs/2210.03629) interleaved reasoning with actions. On question answering and fact checking, it reported that looking things up helped overcome the hallucination and error propagation seen with reasoning alone.
 - **`execute` returns errors as results.** If it throws, the run dies on a typo the model could have fixed.
+- **Every saved tool call has a result.** Stopping between the two leaves a history that is hard to resume. The [compaction recipe](../recipes/04-context-compaction/README.md) refuses one.
 - **The caller can tell `Finished` from `Stopped`.** Returning the last message as an answer when the budget ran out hides failures.
 
 ## Stopping

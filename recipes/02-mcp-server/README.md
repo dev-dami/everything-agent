@@ -34,7 +34,7 @@ python3 -m unittest discover -s recipes/02-mcp-server -p 'test_*.py'
 ```
 ........
 ----------------------------------------------------------------------
-Ran 8 tests in 4.199s
+Ran 8 tests in 0.686s
 
 OK
 ```

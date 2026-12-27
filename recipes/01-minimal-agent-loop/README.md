@@ -17,9 +17,9 @@ python3 -m unittest discover -s recipes/01-minimal-agent-loop -p 'test_*.py'
 Real output:
 
 ```
-.......
+.........
 ----------------------------------------------------------------------
-Ran 7 tests in 4.013s
+Ran 9 tests in 0.539s
 
 OK
 ```
@@ -42,8 +42,8 @@ stop_reason: done steps: 2
 ## How it works
 
 - The model is any callable `model(messages, tool_schemas) -> assistant message` in the OpenAI chat shape. Swap in a real one without touching the loop.
-- `run_agent` returns `stop_reason`: `done` (model answered without tool calls), `max_steps` (limit hit) or `model_error` (the model call raised).
-- `execute_tool_call` never raises. Unknown tool, invalid JSON arguments, a missing, extra or wrongly typed argument, or an exception inside the tool all become an `error: ...` string sent back as the tool result, so the model can correct itself. Results are cut at 2000 characters.
+- `run_agent` returns `stop_reason`: `done` (model answered without tool calls), `max_steps` (limit hit), `cut_off` (the reply hit the output limit, so neither its text nor its tool calls are used) or `model_error` (the model call raised or returned something malformed).
+- `execute_tool_call` never raises. Unknown tool, invalid JSON arguments, a missing, extra or wrongly typed argument, or an exception inside the tool all become an `error: ...` string sent back as the tool result, so the model can correct itself. Results over 2000 characters are cut, with a note saying so.
 - The demo tool uses the `ast` module and allows numbers with `+ - * /` only. It never calls `eval`. There is no shell tool.
 
 ## Real model (untested)
@@ -57,4 +57,4 @@ The adapter is only checked against a local stub server that returns a canned re
 
 ## Does not cover
 
-Streaming, retries and backoff, request timeouts beyond a plain socket timeout, token counting, parallel tool execution, conversation memory across runs, JSON Schema validation beyond required keys and simple types, and any permission checks (see recipe 03).
+Streaming, retries and backoff, request timeouts beyond a plain socket timeout, limits on tokens or time, parallel tool execution, conversation memory across runs, JSON Schema validation beyond required keys and simple types, and any permission checks (see recipe 03).

@@ -14,9 +14,9 @@ python3 -m unittest discover -s recipes/04-context-compaction -p 'test_*.py'
 ```
 
 ```
-.........
+..........
 ----------------------------------------------------------------------
-Ran 9 tests in 0.058s
+Ran 10 tests in 0.059s
 
 OK
 ```

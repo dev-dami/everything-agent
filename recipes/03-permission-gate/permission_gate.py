@@ -18,12 +18,13 @@ class Rule:
         self.tool, self.decision, self.when, self.reason = tool, decision, when, reason
 
     def matches(self, name, args):
-        return fnmatch.fnmatch(name, self.tool) and (self.when is None or bool(self.when(args)))
+        return fnmatch.fnmatchcase(name, self.tool) and (self.when is None or bool(self.when(args)))
 
 
 class Gate:
     """Strictest matching rule wins (deny > ask > allow). No match means ask.
-    An ask with no approver, or an approver that raises, is a deny."""
+    Only an approver that returns exactly True approves. Anything else, a missing
+    approver, malformed input or a rule that raises is a deny."""
     def __init__(self, rules, approver=None):
         self.rules, self.approver, self.log = rules, approver, []
 
@@ -36,10 +37,15 @@ class Gate:
 
     def check(self, name, args):
         """Return (allowed, reason) and record it in the audit log."""
-        decision, reason = self.decide(name, args)
+        try:
+            if not isinstance(name, str) or not isinstance(args, dict):
+                raise TypeError("a call needs a text name and an arguments object")
+            decision, reason = self.decide(name, args)
+        except Exception as e:
+            decision, reason = DENY, f"malformed call: {e}"
         if decision == ASK:
             try:
-                ok = bool(self.approver and self.approver(name, args))
+                ok = self.approver is not None and self.approver(name, args) is True
             except Exception:
                 ok = False
             decision, reason = (ALLOW, "approved by human") if ok else (DENY, "not approved")
@@ -49,6 +55,7 @@ class Gate:
 
 def inside(root, path):
     """True if path stays under root after resolving '..' and symlinks."""
+    root = os.path.realpath(root)
     full = os.path.realpath(os.path.join(root, path))
     return full == root or full.startswith(root + os.sep)
 
@@ -90,16 +97,16 @@ def run_agent(model, gate, tools, task, max_steps=6):
         if not calls:
             return reply.get("content"), messages
         for c in calls:
-            args = c["arguments"]
-            allowed, reason = gate.check(c["name"], args)
+            name, args = c.get("name"), c.get("arguments")
+            allowed, reason = gate.check(name, args)
             if not allowed:
                 out = f"error: call blocked by policy ({reason})"
-            elif c["name"] not in tools:
-                out = f"error: unknown tool '{c['name']}'"
+            elif name not in tools:
+                out = f"error: unknown tool '{name}'"
             else:
                 try:
-                    out = str(tools[c["name"]](**args))
+                    out = str(tools[name](**args))
                 except Exception as e:
                     out = f"error: {type(e).__name__}: {e}"
-            messages.append({"role": "tool", "tool_call_id": c["id"], "content": out})
+            messages.append({"role": "tool", "tool_call_id": c.get("id"), "content": out})
     return None, messages

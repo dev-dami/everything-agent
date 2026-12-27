@@ -79,6 +79,8 @@ def run_trial(task: Task, agent: Agent, seed: int, index: int) -> Trial:
         try:
             task.setup(ws)
             message = agent(task.prompt, ws, rng)
+            if not isinstance(message, str):
+                raise TypeError(f"agent returned {type(message).__name__}, not text")
         except Exception as exc:  # infrastructure or agent crash: not a verdict
             return Trial(ERROR, detail=f"{type(exc).__name__}: {exc}")
         claimed = "done" in message.lower()
@@ -129,6 +131,7 @@ def report(results: list[TaskResult], k: int, seed: int) -> str:
     s = summarize(results)
     lines += [
         "-" * len(head),
+        "Each mean covers only the tasks whose answer is known, so the two can cover different tasks.",
         f"mean over tasks: pass@{k}={_fmt(s['pass_at_k'])} pass^{k}={_fmt(s['pass_hat_k'])}"
         f"  errors={s['errors']}/{s['trials']} (kept out of pass rates)",
         "'?' means an errored trial hides the answer. 'claimed' = agent said done; never graded.",

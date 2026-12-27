@@ -60,7 +60,20 @@ class LoopTests(unittest.TestCase):
     def test_long_result_is_truncated(self):
         big = Tool("big", "d", {"type": "object", "properties": {}}, lambda: "x" * 10000)
         out = execute_tool_call({"big": big}, tool_call("1", "big"))
-        self.assertEqual(len(out), 2000)
+        self.assertTrue(out.endswith("[cut: showing 2000 of 10000 characters]"))
+
+    def test_malformed_calls_and_replies_do_not_crash(self):
+        for call in ({"function": None}, {"function": {"name": ["x"]}}, {}):
+            self.assertTrue(execute_tool_call({}, call).startswith("error:"), call)
+        for reply in (None, asst([{"function": {"name": "calculate"}}])):
+            r = run_agent(scripted_model([reply]), demo_tools(), "q")
+            self.assertEqual(r["stop_reason"], "model_error", reply)
+
+    def test_cut_off_reply_is_not_an_answer(self):
+        reply = {**asst([tool_call("c", "calculate", expression="1")], "half"), "finish_reason": "length"}
+        r = run_agent(scripted_model([reply]), demo_tools(), "q")
+        self.assertEqual((r["stop_reason"], r["answer"], r["partial"]), ("cut_off", None, "half"))
+        self.assertEqual(r["messages"][-1]["role"], "user")  # no tool call left without a result
 
 
 class StubHandler(BaseHTTPRequestHandler):

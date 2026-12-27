@@ -28,8 +28,9 @@ def make_model(base_url=None, model=None, api_key=None, timeout=60):
                      **({"Authorization": f"Bearer {api_key}"} if api_key else {})})
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             data = json.load(resp)
-        msg = data["choices"][0]["message"]
-        out = {"role": "assistant", "content": msg.get("content")}
+        choice = data["choices"][0]
+        msg = choice["message"]
+        out = {"role": "assistant", "content": msg.get("content"), "finish_reason": choice.get("finish_reason")}
         if msg.get("tool_calls"):
             out["tool_calls"] = msg["tool_calls"]
         return out

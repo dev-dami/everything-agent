@@ -36,6 +36,13 @@ class CompactionTests(unittest.TestCase):
         self.assertTrue(out[1]["content"].startswith(SUMMARY_PREFIX))
         self.assertEqual(out[-4:], h[-4:])  # newest turn kept verbatim
 
+    def test_escaped_text_stays_within_budget(self):
+        h = history(10)
+        for budget in (1000, 2000):
+            for noise in ('"\n' * 5000, "\x01" * 5000):
+                out, _ = compact(h, budget=budget, summarize=lambda t: noise)
+                self.assertLessEqual(total(out), budget)
+
     def test_tool_pairs_never_split_at_any_budget(self):
         h = history(8)
         for budget in range(100, total(h), 37):

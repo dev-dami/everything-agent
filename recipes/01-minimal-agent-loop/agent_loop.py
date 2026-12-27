@@ -36,16 +36,19 @@ def _check_args(tool, args):
 
 def execute_tool_call(tools, call):
     """Run one tool call. Never raises: every failure becomes text for the model."""
-    name = call.get("function", {}).get("name", "")
-    tool = tools.get(name)
-    if tool is None:
-        return f"error: unknown tool '{name}'. Available: {', '.join(sorted(tools))}"
     try:
+        name = call["function"]["name"]
+        tool = tools.get(name)
+        if tool is None:
+            return f"error: unknown tool '{name}'. Available: {', '.join(sorted(tools))}"
         args = json.loads(call["function"].get("arguments") or "{}")
         if not isinstance(args, dict):
             raise ValueError("arguments must be a JSON object")
         _check_args(tool, args)
-        return str(tool.fn(**args))[:MAX_RESULT_CHARS]
+        out = str(tool.fn(**args))
+        if len(out) > MAX_RESULT_CHARS:  # never cut silently
+            return f"{out[:MAX_RESULT_CHARS]}\n[cut: showing {MAX_RESULT_CHARS} of {len(out)} characters]"
+        return out
     except json.JSONDecodeError as e:
         return f"error: arguments are not valid JSON ({e.msg})"
     except Exception as e:  # tool bugs and bad input are reported, not fatal
@@ -56,24 +59,29 @@ def run_agent(model, tools, task, system="You are a helpful agent.", max_steps=8
     """Loop until the model answers without tool calls, or max_steps is hit.
 
     Returns {"answer", "stop_reason", "steps", "messages"}.
-    stop_reason: "done" | "max_steps" | "model_error".
+    stop_reason: "done" | "max_steps" | "model_error" | "cut_off".
     """
     tools = {t.name: t for t in tools}
     schemas = [t.schema() for t in tools.values()]
     messages = [{"role": "system", "content": system}, {"role": "user", "content": task}]
     for step in range(1, max_steps + 1):
         try:
-            reply = model(messages, schemas)
+            reply = dict(model(messages, schemas))
+            finish = reply.pop("finish_reason", None)  # for us, not part of the history
+            calls = reply.get("tool_calls") or []
+            ids = [call["id"] for call in calls]
         except Exception as e:
             return {"answer": None, "stop_reason": "model_error", "steps": step,
                     "messages": messages, "error": f"{type(e).__name__}: {e}"}
+        if finish == "length":  # half an answer, or half a tool call: use neither
+            return {"answer": None, "stop_reason": "cut_off", "steps": step, "messages": messages,
+                    "partial": reply.get("content")}
         messages.append(reply)
-        calls = reply.get("tool_calls") or []
         if not calls:
             return {"answer": reply.get("content"), "stop_reason": "done",
                     "steps": step, "messages": messages}
-        for call in calls:
-            messages.append({"role": "tool", "tool_call_id": call["id"],
+        for call_id, call in zip(ids, calls):
+            messages.append({"role": "tool", "tool_call_id": call_id,
                              "content": execute_tool_call(tools, call)})
     return {"answer": None, "stop_reason": "max_steps", "steps": max_steps, "messages": messages}
 

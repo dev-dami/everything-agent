@@ -84,8 +84,10 @@ def compact(messages, budget, summarize=extractive_summary, count=count_tokens, 
         return list(messages), False
 
     text = summarize(render(dropped))
-    text = text[: max(cap * 4 - 60, 0)]  # hard cap so the summary cannot blow the budget
     summary = {"role": "user", "content": SUMMARY_PREFIX + text}
+    while text and count(summary) > cap:  # measured, because quotes and newlines cost extra
+        text = text[: len(text) * 9 // 10]
+        summary["content"] = SUMMARY_PREFIX + text
     return head + [summary] + [m for u in keep for m in u], True
 
 

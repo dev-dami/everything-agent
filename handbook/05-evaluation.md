@@ -19,7 +19,7 @@ expect:                                # checked in the database
   open_escalations_for_order_1042: 1
 ```
 
-Write a reference solution and confirm that it passes. The same guide notes that a 0% pass rate over many trials usually points to a broken task, not an incapable agent.
+Write a reference solution and confirm that it passes. The same guide notes that with frontier models, a 0% pass rate over many trials (it gives 0% pass@100) most often points to a broken task, not an incapable agent.
 
 Include tasks where the right move is to do nothing. If you only test that the agent searches when it should, you may build one that always searches.
 

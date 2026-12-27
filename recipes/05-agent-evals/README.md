@@ -16,9 +16,9 @@ python3 -m unittest discover -s recipes/05-agent-evals -p 'test_*.py'
 Real output:
 
 ```
-...........
+............
 ----------------------------------------------------------------------
-Ran 11 tests in 8.709s
+Ran 12 tests in 1.086s
 
 OK
 ```
@@ -39,6 +39,7 @@ leave-alone         5    0    0   1.00     yes     yes     5/5
 fake-success        0    5    0   0.00      no      no     5/5
 flaky-infra         3    0    2   1.00     yes       ?     3/5
 ---------------------------------------------------------------
+Each mean covers only the tasks whose answer is known, so the two can cover different tasks.
 mean over tasks: pass@5=0.80 pass^5=0.50  errors=2/25 (kept out of pass rates)
 '?' means an errored trial hides the answer. 'claimed' = agent said done; never graded.
 ```

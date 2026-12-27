@@ -21,11 +21,13 @@ test_decisions ... ok
 test_deny_beats_allow ... ok
 test_human_approval_allows_write ... ok
 test_injection_via_ask_tool_needs_human ... ok
+test_malformed_calls_are_denied_and_logged ... ok
+test_only_true_approves ... ok
 test_prompt_injection_cannot_trigger_denied_tool ... ok
 test_symlink_escape_is_denied ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.774s
+Ran 9 tests in 0.009s
 
 OK
 ```
@@ -35,7 +37,7 @@ OK
 ## How it works
 
 - A `Rule` matches a tool name (glob) and optionally a predicate over the arguments, and says `allow`, `ask` or `deny`.
-- When several rules match, the strictest wins: deny beats ask beats allow. No match means ask. Fail closed: an ask with no approver, or an approver that raises, becomes a deny.
+- When several rules match, the strictest wins: deny beats ask beats allow. No match means ask. It fails closed: only an approver that returns exactly `True` approves. A missing approver, one that raises, any other answer (even the text "yes") and a malformed call all become a deny.
 - The default policy: `read_file` inside the workspace is allowed; `write_file` asks; `delete_file` is denied; any path that escapes the workspace (`..`, absolute paths, symlinks, checked with `realpath`) is denied.
 - Every decision goes to `gate.log` with tool, arguments, decision and reason.
 - Denied calls never reach the human prompt, and a blocked call returns `error: call blocked by policy (...)` to the model.

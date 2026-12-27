@@ -37,6 +37,11 @@ class TestRunner(unittest.TestCase):
         ev.run_eval([TASK], lambda p, ws, rng: paths.append(ws) or "Done", k=2)
         self.assertTrue(paths and not any(p.exists() for p in paths))
 
+    def test_non_text_reply_is_an_error_and_the_run_continues(self):
+        for reply in (None, b"Done"):
+            r = ev.run_eval([TASK, TASK], lambda p, ws, rng: reply, k=2)
+            self.assertEqual([x.count(ERROR) for x in r], [2, 2])
+
     def test_errors_are_not_failures(self):
         def agent(p, ws, rng):
             raise TimeoutError("boom")

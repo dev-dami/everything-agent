@@ -54,6 +54,23 @@ class GateTests(unittest.TestCase):
             raise RuntimeError
         self.assertFalse(Gate(self.policy, boom).check("write_file", args)[0])
 
+    def test_only_true_approves(self):
+        args = {"path": "a.txt", "content": "x"}
+        for answer in ("no", "yes", 1, {"ok": False}, object(), None, False):
+            self.assertFalse(Gate(self.policy, lambda *a: answer).check("write_file", args)[0], repr(answer))
+        self.assertTrue(Gate(self.policy, lambda *a: True).check("write_file", args)[0])
+
+    def test_malformed_calls_are_denied_and_logged(self):
+        g = Gate(self.policy, lambda *a: True)
+        bad = [("read_file", {"path": "a\0b"}), ("read_file", None), ("read_file", '{"path": "x"}'), (None, {})]
+        for name, args in bad:
+            self.assertFalse(g.check(name, args)[0], (name, args))
+        self.assertEqual([e["decision"] for e in g.log], [DENY] * len(bad))
+        answer, messages = run_agent(scripted([{"content": None, "tool_calls": [{"id": "1"}]}, {"content": "ok"}]),
+                                     g, self.tools, "go")
+        self.assertEqual(answer, "ok")
+        self.assertIn("blocked by policy", messages[-2]["content"])
+
     def test_deny_beats_allow(self):
         g = Gate([Rule("*", ALLOW), Rule("delete_file", DENY)])
         self.assertEqual(g.decide("delete_file", {})[0], DENY)
