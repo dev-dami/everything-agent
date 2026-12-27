@@ -16,18 +16,20 @@ python3 -m unittest discover -s recipes/03-permission-gate -p 'test_*.py' -v
 Real output:
 
 ```
+test_approver_cannot_change_the_call ... ok
 test_ask_without_approver_or_with_broken_approver_is_deny ... ok
 test_decisions ... ok
 test_deny_beats_allow ... ok
 test_human_approval_allows_write ... ok
 test_injection_via_ask_tool_needs_human ... ok
 test_malformed_calls_are_denied_and_logged ... ok
+test_malformed_reply_stops_before_any_call_runs ... ok
 test_only_true_approves ... ok
 test_prompt_injection_cannot_trigger_denied_tool ... ok
 test_symlink_escape_is_denied ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.009s
+Ran 11 tests in 0.025s
 
 OK
 ```

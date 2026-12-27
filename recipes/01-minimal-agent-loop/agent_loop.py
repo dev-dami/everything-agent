@@ -66,7 +66,7 @@ def run_agent(model, tools, task, system="You are a helpful agent.", max_steps=8
     messages = [{"role": "system", "content": system}, {"role": "user", "content": task}]
     for step in range(1, max_steps + 1):
         try:
-            reply = dict(model(messages, schemas))
+            reply = {"role": "assistant", **model(messages, schemas)}
             finish = reply.pop("finish_reason", None)  # for us, not part of the history
             calls = reply.get("tool_calls") or []
             ids = [call["id"] for call in calls]

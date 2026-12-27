@@ -14,6 +14,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -27,8 +28,9 @@ OPTIONAL = {"license", "status", "submitted_by_maker"}
 STATUSES = ("active", "stable", "unmaintained")
 HYPE = re.compile(r"\b(best|fastest|blazing|ultimate|revolutionary|game.?changing|state.of.the.art|powerful|polished)\b|#1\b", re.I)
 # Text goes into Markdown tables, so markup is refused instead of escaped.
-MARKUP = re.compile(r"[<>\[\]`\\\n\r]")
-URL = re.compile(r"https://[a-z0-9.-]+(/[^\s()<>\[\]\"'`|\\]*)?")
+# GitHub also turns bare addresses into links, so those are refused as well.
+MARKUP = re.compile(r"[<>\[\]`\\*~\n\r]|&#|&\w+;|https?:|www\.|\w@\w", re.I)
+URL = re.compile(r"https://[a-z0-9.-]*[a-z0-9](/[^\s()<>\[\]\"'`|\\]*)?")
 GITHUB = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/?$")
 START, END = "<!-- generated:start -->", "<!-- generated:end -->"
 RADAR_DAYS = 180
@@ -69,6 +71,9 @@ def validate():
                 errors.append(f"{c['id']} #{i}: must be a mapping")
                 continue
             at = f"{c['id']}: {r.get('name', f'#{i}')}"
+            if not all(isinstance(k, str) for k in r):
+                errors.append(f"{at}: field names must be text")
+                continue
             missing, extra = REQUIRED - r.keys(), r.keys() - REQUIRED - OPTIONAL
             if missing:
                 errors.append(f"{at}: missing {', '.join(sorted(missing))}")
@@ -82,10 +87,10 @@ def validate():
                 continue
             if not URL.fullmatch(r["url"]):
                 errors.append(f"{at}: url must be a plain https:// link with a lowercase host and no brackets or spaces")
-            if re.match(r"https://(www\.)?github\.com/", r["url"]) and re.search(r"//www\.|[?#]|\.git/?$", r["url"]):
+            if re.match(r"https://(www\.)?github\.com\.?/", r["url"]) and (not repo_of(r["url"]) or re.search(r"\.git/?$", r["url"])):
                 errors.append(f"{at}: use the plain form https://github.com/owner/repo")
             for k in ("name", "description", "use_case", "license"):
-                if k in r and MARKUP.search(r[k]):
+                if k in r and (MARKUP.search(r[k]) or any(unicodedata.category(ch) == "Cf" for ch in r[k])):
                     errors.append(f"{at}: {k} must be plain text, without markup or line breaks")
             if not isinstance(r.get("submitted_by_maker", False), bool):
                 errors.append(f"{at}: submitted_by_maker must be true or false")

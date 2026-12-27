@@ -4,6 +4,7 @@ The gate sits between the model's tool call and the tool. It looks only at the
 tool name and arguments, never at text the model produced or read, so file
 content cannot talk its way past it.
 """
+import copy
 import fnmatch
 import json
 import os
@@ -45,11 +46,12 @@ class Gate:
             decision, reason = DENY, f"malformed call: {e}"
         if decision == ASK:
             try:
-                ok = self.approver is not None and self.approver(name, args) is True
+                # The approver gets a copy, so what it saw is exactly what runs.
+                ok = self.approver is not None and self.approver(name, copy.deepcopy(args)) is True
             except Exception:
                 ok = False
             decision, reason = (ALLOW, "approved by human") if ok else (DENY, "not approved")
-        self.log.append({"tool": name, "args": args, "decision": decision, "reason": reason})
+        self.log.append({"tool": name, "args": copy.deepcopy(args), "decision": decision, "reason": reason})
         return decision == ALLOW, reason
 
 
@@ -92,8 +94,10 @@ def run_agent(model, gate, tools, task, max_steps=6):
     messages = [{"role": "user", "content": task}]
     for _ in range(max_steps):
         reply = model(messages)
+        calls = reply.get("tool_calls") or [] if isinstance(reply, dict) else None
+        if not isinstance(calls, list) or not all(isinstance(c, dict) for c in calls):
+            raise ValueError("malformed model reply")  # nothing from it has run
         messages.append({"role": "assistant", **reply})
-        calls = reply.get("tool_calls") or []
         if not calls:
             return reply.get("content"), messages
         for c in calls:

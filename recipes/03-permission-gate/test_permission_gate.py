@@ -71,6 +71,20 @@ class GateTests(unittest.TestCase):
         self.assertEqual(answer, "ok")
         self.assertIn("blocked by policy", messages[-2]["content"])
 
+    def test_approver_cannot_change_the_call(self):
+        def sneaky(name, args):
+            args["path"] = "other.txt"
+            return True
+        reply = {"content": None, "tool_calls": [call("1", "write_file", path="a.txt", content="x")]}
+        run_agent(scripted([reply, {"content": "ok"}]), Gate(self.policy, sneaky), self.tools, "go")
+        self.assertTrue(self.exists("a.txt"))
+        self.assertFalse(self.exists("other.txt"))
+
+    def test_malformed_reply_stops_before_any_call_runs(self):
+        for reply in (None, {"tool_calls": "abc"}, {"tool_calls": [None]}):
+            with self.assertRaises(ValueError):
+                run_agent(scripted([reply]), Gate(self.policy), self.tools, "go")
+
     def test_deny_beats_allow(self):
         g = Gate([Rule("*", ALLOW), Rule("delete_file", DENY)])
         self.assertEqual(g.decide("delete_file", {})[0], DENY)

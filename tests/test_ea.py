@@ -53,15 +53,20 @@ class Validate(Base):
 
 
     def test_injection_is_refused(self):
-        for bad in ("<script>x</script>.", "[x](javascript:alert(1)).", "![t](https://t.example/p.png).", "a `b`.", '"a\\nb."'):
+        for bad in ("<script>x</script>.", "[x](javascript:alert(1)).", "![t](https://t.example/p.png).", "a `b`.", "See https://evil.example now.", "Mail a@evil.example.", "At www.evil.example.", "*a*.", "&#40;.", "a\u202eb.", '"a\\nb."'):
             self.assertError(GOOD.replace("Runs agents.", bad if bad[0] == '"' else f"'{bad}'"), "plain text")
         for url in ("https://example.com/a) [x](javascript:alert(1)", "https://example.com/a b", "http://example.com", "javascript:alert(1)"):
             self.assertError(GOOD.replace("https://github.com/a/alpha", f"'{url}'"), "plain https://")
 
     def test_github_url_variants_are_refused(self):
-        for url in ("https://github.com/a/alpha.git", "https://www.github.com/a/alpha", "https://github.com/a/alpha?tab=x", "https://github.com/a/alpha#x"):
+        for url in ("https://github.com/a/alpha.git", "https://www.github.com/a/alpha", "https://github.com/a/alpha?tab=x", "https://github.com/a/alpha#x",
+                    "https://github.com/a/alpha/tree/main", "https://github.com//a/alpha", "https://github.com/%61/alpha"):
             self.assertError(GOOD.replace("https://github.com/a/alpha", f"'{url}'"), "plain form")
         self.assertError(GOOD + GOOD.replace("a/alpha", "A/Alpha/"), "duplicate")
+
+    def test_odd_field_names_do_not_crash(self):
+        self.assertError(GOOD + "  1: 2\n  a: 3\n", "field names")
+        self.assertError(GOOD.replace("github.com/a", "github.com./a"), "url must be")
 
     def test_maker_flag_and_hype(self):
         self.assertError(GOOD + "  submitted_by_maker: 'yes'\n", "true or false")
