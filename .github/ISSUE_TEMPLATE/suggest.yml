@@ -1,0 +1,27 @@
+name: Suggest an entry
+description: Point to a skill, agent, harness or tool that is missing
+title: "Add: "
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link
+    validations:
+      required: true
+  - type: input
+    id: what
+    attributes:
+      label: What does it do, in one sentence?
+    validations:
+      required: true
+  - type: dropdown
+    id: yours
+    attributes:
+      label: Is it yours?
+      options: ["No", "Yes"]
+    validations:
+      required: true
+  - type: textarea
+    id: used
+    attributes:
+      label: If you ran it, what happened?
