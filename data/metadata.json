@@ -2,7 +2,7 @@
  "1jehuang/jcode": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2026-01-05"
  },
  "a2aproject/A2A": {
@@ -14,7 +14,7 @@
  "a2aproject/a2a-python": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-23",
+  "pushed": "2026-12-28",
   "created": "2025-05-09"
  },
  "aaif-goose/goose": {
@@ -38,7 +38,7 @@
  "agentclientprotocol/agent-client-protocol": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "created": "2025-06-23"
  },
  "agentskills/agentskills": {
@@ -56,7 +56,7 @@
  "ai-boost/awesome-harness-engineering": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2026-03-29"
  },
  "Aider-AI/aider": {
@@ -74,7 +74,7 @@
  "anomalyco/opencode": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2025-04-30"
  },
  "anthropics/claude-agent-sdk-python": {
@@ -86,7 +86,7 @@
  "anthropics/claude-code": {
   "license": "Not stated",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2025-02-22"
  },
  "anthropics/claude-cookbooks": {
@@ -110,13 +110,13 @@
  "Arize-ai/phoenix": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2022-11-09"
  },
  "BerriAI/litellm": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2023-07-27"
  },
  "blader/humanizer": {
@@ -134,7 +134,7 @@
  "boxlite-ai/boxlite": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2025-12-07"
  },
  "bradAGI/awesome-cli-coding-agents": {
@@ -146,7 +146,7 @@
  "browser-use/browser-use": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "created": "2024-10-31"
  },
  "browserbase/stagehand": {
@@ -158,19 +158,19 @@
  "bytedance/deer-flow": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2025-05-07"
  },
  "charmbracelet/crush": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2025-05-21"
  },
  "ChromeDevTools/chrome-devtools-mcp": {
   "license": "BSD-3-Clause",
   "archived": false,
-  "pushed": "2026-12-25",
+  "pushed": "2026-12-28",
   "created": "2025-09-11"
  },
  "cisco-ai-defense/mcp-scanner": {
@@ -194,7 +194,7 @@
  "comet-ml/opik": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2023-05-10"
  },
  "conductor-oss/conductor": {
@@ -212,13 +212,13 @@
  "continuedev/continue": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-24",
+  "pushed": "2026-12-28",
   "created": "2023-05-24"
  },
  "crewAIInc/crewAI": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2023-10-27"
  },
  "dbos-inc/dbos-transact-py": {
@@ -236,13 +236,13 @@
  "deepset-ai/haystack": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-25",
+  "pushed": "2026-12-28",
   "created": "2019-11-14"
  },
  "DeusData/codebase-memory-mcp": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-27",
   "created": "2026-02-24"
  },
  "DietrichGebert/ponytail": {
@@ -254,19 +254,19 @@
  "e2b-dev/E2B": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "created": "2023-03-04"
  },
  "earendil-works/pi": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "created": "2025-08-09"
  },
  "FailproofAI/failproofai": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "created": "2026-04-06"
  },
  "firecracker-microvm/firecracker": {
@@ -278,7 +278,7 @@
  "garrytan/gstack": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2026-03-11"
  },
  "GenAI-Security-Project/GenAI-LLM-Top10": {
@@ -290,13 +290,13 @@
  "getzep/graphiti": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-25",
+  "pushed": "2026-12-28",
   "created": "2024-08-08"
  },
  "google-gemini/gemini-cli": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-24",
+  "pushed": "2026-12-28",
   "created": "2025-04-17"
  },
  "google/adk-python": {
@@ -308,7 +308,7 @@
  "google/elephant-goldfish-model": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-22",
+  "pushed": "2026-12-27",
   "created": "2026-09-13"
  },
  "guardrails-ai/guardrails": {
@@ -320,31 +320,31 @@
  "gvisor/gvisor": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2018-04-26"
  },
  "harbor-framework/terminal-bench": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-22",
+  "pushed": "2026-12-28",
   "created": "2026-01-25"
  },
  "hatchet-dev/hatchet": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-24",
+  "pushed": "2026-12-28",
   "created": "2023-12-15"
  },
  "heilcheng/awesome-agent-skills": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-24",
+  "pushed": "2026-12-28",
   "created": "2025-12-29"
  },
  "hesreallyhim/awesome-claude-code": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2025-04-19"
  },
  "huggingface/smolagents": {
@@ -356,25 +356,25 @@
  "inngest/inngest": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2021-06-07"
  },
  "kajisho5/ffmpeg-skill": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2026-09-03"
  },
  "kata-containers/kata-containers": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-25",
+  "pushed": "2026-12-28",
   "created": "2017-12-07"
  },
  "Kilo-Org/kilocode": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2025-03-10"
  },
  "kubernetes-sigs/agent-sandbox": {
@@ -398,13 +398,13 @@
  "langfuse/langfuse": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2023-05-18"
  },
  "Leonxlnx/taste-skill": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2026-02-19"
  },
  "letta-ai/letta": {
@@ -416,13 +416,13 @@
  "mastra-ai/mastra": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2024-08-06"
  },
  "mattpocock/sandcastle": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2026-03-17"
  },
  "mem0ai/mem0": {
@@ -452,7 +452,7 @@
  "microsoft/FreeHand": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2026-11-17"
  },
  "microsoft/LLMLingua": {
@@ -464,7 +464,7 @@
  "microsoft/nvx": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-23",
+  "pushed": "2026-12-28",
   "created": "2026-08-27"
  },
  "microsoft/OmniParser": {
@@ -476,13 +476,13 @@
  "microsoft/playwright-mcp": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "created": "2025-03-21"
  },
  "microsoft/skills": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-25",
+  "pushed": "2026-12-28",
   "created": "2026-01-16"
  },
  "microsoft/TokenEconomizer": {
@@ -500,13 +500,13 @@
  "mksglu/context-mode": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2026-02-23"
  },
  "mlflow/mlflow": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2018-06-05"
  },
  "modelcontextprotocol/inspector": {
@@ -518,7 +518,7 @@
  "modelcontextprotocol/modelcontextprotocol": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2024-09-24"
  },
  "modelcontextprotocol/python-sdk": {
@@ -530,7 +530,7 @@
  "modelcontextprotocol/registry": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2025-02-05"
  },
  "modelcontextprotocol/servers": {
@@ -548,13 +548,13 @@
  "mvanhorn/last30days-skill": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2026-01-23"
  },
  "mvschwarz/openrig": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2026-04-01"
  },
  "NirDiamant/agents-towards-production": {
@@ -596,61 +596,61 @@
  "omnigent-ai/omnigent": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2026-06-11"
  },
  "open-telemetry/semantic-conventions-genai": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-24",
+  "pushed": "2026-12-28",
   "created": "2026-05-05"
  },
  "openai/codex": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2025-04-13"
  },
  "openai/openai-agents-js": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2025-05-31"
  },
  "openai/openai-agents-python": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2025-03-11"
  },
  "openai/openai-cookbook": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2022-03-11"
  },
  "OpenHands/OpenHands": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2024-03-13"
  },
  "openinterpreter/openinterpreter": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2023-07-14"
  },
  "opensandbox-group/OpenSandbox": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2025-12-17"
  },
  "oraios/serena": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-23",
+  "pushed": "2026-12-28",
   "created": "2025-03-23"
  },
  "OthmanAdi/planning-with-files": {
@@ -662,7 +662,7 @@
  "pbakaus/impeccable": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2025-11-16"
  },
  "perplexityai/numbat": {
@@ -680,31 +680,31 @@
  "promptfoo/promptfoo": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2023-04-28"
  },
  "pydantic/pydantic-ai": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2024-06-21"
  },
  "QwenLM/qwen-code": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2025-06-26"
  },
  "redhat-et/ripwire": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-25",
+  "pushed": "2026-12-28",
   "created": "2026-07-29"
  },
  "restatedev/restate": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-24",
+  "pushed": "2026-12-28",
   "created": "2023-01-04"
  },
  "sierra-research/tau2-bench": {
@@ -722,7 +722,7 @@
  "Skyvern-AI/skyvern": {
   "license": "AGPL-3.0",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "created": "2024-02-28"
  },
  "smtg-ai/claude-squad": {
@@ -746,7 +746,7 @@
  "strands-agents/harness-sdk": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-25",
+  "pushed": "2026-12-28",
   "created": "2025-05-14"
  },
  "supermemoryai/supermemory": {
@@ -770,13 +770,13 @@
  "temporalio/temporal": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "created": "2019-10-16"
  },
  "TencentCloud/CubeSandbox": {
   "license": "Custom",
   "archived": false,
-  "pushed": "2026-12-26",
+  "pushed": "2026-12-28",
   "created": "2026-04-10"
  },
  "THUDM/AgentBench": {
@@ -794,25 +794,25 @@
  "topoteretes/cognee": {
   "license": "Apache-2.0",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2023-08-16"
  },
  "trycua/cua": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2025-01-31"
  },
  "UKGovernmentBEIS/inspect_ai": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2023-11-14"
  },
  "upstash/context7": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-25",
+  "pushed": "2026-12-28",
   "created": "2025-03-26"
  },
  "vercel-labs/skills": {
@@ -830,7 +830,7 @@
  "volcengine/OpenViking": {
   "license": "AGPL-3.0",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2026-01-05"
  },
  "wasmerio/wasmer": {
@@ -848,13 +848,13 @@
  "wshobson/agents": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-25",
+  "pushed": "2026-12-28",
   "created": "2025-07-24"
  },
  "yamadashy/repomix": {
   "license": "MIT",
   "archived": false,
-  "pushed": "2026-12-27",
+  "pushed": "2026-12-28",
   "created": "2024-07-13"
  }
 }
